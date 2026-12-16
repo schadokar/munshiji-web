@@ -24,21 +24,6 @@
     });
   });
 
-  /* --- Financial Pulse: "How it's calculated" expand --- */
-  const fpBtn = document.querySelector('.fp-cta-btn');
-  const fpDetails = document.getElementById('fp-calc-details');
-  if (fpBtn && fpDetails) {
-    fpBtn.addEventListener('click', function () {
-      const open = fpDetails.hasAttribute('hidden');
-      if (open) {
-        fpDetails.removeAttribute('hidden');
-      } else {
-        fpDetails.setAttribute('hidden', '');
-      }
-      fpBtn.setAttribute('aria-expanded', String(open));
-    });
-  }
-
   /* --- Scroll fade-in --- */
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(function (entries) {
@@ -148,32 +133,6 @@
     formContainer.querySelector(".newsletter-form").addEventListener("submit", submitHandler);
     formContainer.querySelector(".newsletter-back-button").addEventListener("click", resetFormHandler);
     formContainer.classList.add("newsletter-handlers-added");
-  }
-
-  /* --- Wealth Health Score: count-up animation --- */
-  function animateScore(el, target, duration) {
-    var start = 0;
-    var startTime = null;
-    function step(timestamp) {
-      if (!startTime) startTime = timestamp;
-      var progress = Math.min((timestamp - startTime) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      el.firstChild.nodeValue = Math.floor(eased * target);
-      if (progress < 1) requestAnimationFrame(step);
-      else el.firstChild.nodeValue = target;
-    }
-    requestAnimationFrame(step);
-  }
-
-  var pulseScoreEl = document.querySelector('.pulse-score__number');
-  if (pulseScoreEl) {
-    var pulseScoreObserver = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) {
-        animateScore(pulseScoreEl, 74, 1200);
-        pulseScoreObserver.disconnect();
-      }
-    }, { threshold: 0.5 });
-    pulseScoreObserver.observe(pulseScoreEl);
   }
 
   /* --- Sticky mobile CTA bar: show after hero, hide near #early-access --- */

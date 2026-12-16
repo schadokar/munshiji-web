@@ -11,7 +11,7 @@
   <meta property="og:title" content="Munshiji — Your Personal Indian Finance Companion">
   <meta property="og:description"
     content="Local-first personal finance. Track every account, asset, loan, and goal. All analysis stays on your device.">
-  <meta property="og:image" content="https://munshiji.xyz/public/munshiji.png">
+  <meta property="og:image" content="https://munshiji.xyz/public/og.jpg">
   <meta property="og:url" content="https://munshiji.xyz">
   <meta property="og:type" content="website">
   <!-- Twitter Card -->
@@ -19,14 +19,13 @@
   <meta name="twitter:title" content="Munshiji — Your Personal Indian Finance Companion">
   <meta name="twitter:description"
     content="Local-first personal finance. Track every account, asset, loan, and goal. All analysis stays on your device.">
-  <meta name="twitter:image" content="https://munshiji.xyz/public/munshiji.png">
+  <meta name="twitter:image" content="https://munshiji.xyz/public/og.jpg">
   <!-- PWA / Mobile -->
-  <meta name="theme-color" content="#F5EFE2">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-   <link rel="icon" type="image/x-icon" href="public/favicon.png">
-  <!-- <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📒</text></svg>"> -->
+  <link rel="icon" type="image/png" href="public/favicon.png">
+  <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -39,7 +38,7 @@
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
     <div class="nav__inner container">
       <a href="/" class="nav__logo" aria-label="Munshiji home">
-        <img src="public/munshiji-nav.png" alt="" class="nav__logo-img" width="36" height="36">
+        <img src="public/munshiji-mark.webp" alt="" class="nav__logo-img" width="36" height="36">
         <span class="nav__wordmark">Munshiji</span>
       </a>
       <button class="nav__hamburger" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"
@@ -47,7 +46,7 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__links" id="nav-links" role="list">
-        <li><a href="#score">Health Score</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#insights">Insights</a></li>
@@ -70,7 +69,7 @@
 
           <div class="hero__instruments">
             <span>EPF</span><span>NPS</span><span>Stocks</span>
-            <span>Mutual Funds</span><span>PPF</span><span>SSY</span>
+            <span>Mutual Funds</span><span>PPF</span><span>FDs</span>
           </div>
 
           <div class="newsletter-form-container">
@@ -83,16 +82,14 @@
             <div class="newsletter-error"><p class="newsletter-error-message">Oops! Something went wrong, please try again</p></div>
             <button class="newsletter-back-button" type="button">&larr; Back</button>
           </div>
-          <p class="hero__social-proof">Join <strong>247</strong> early subscribers already waiting</p>
-
-          <p class="hero__trust">No sign-up required. No cloud. Your data never leaves your device.</p>
+          <p class="hero__trust">No online account. No cloud. Your data never leaves your device.</p>
         </div>
 
         <div class="hero__mascot">
           <div class="mascot-circle">
-            <img src="public/munshiji.png"
+            <img src="public/munshiji-hero.webp"
               alt="Munshiji, a traditional Indian scribe writing in a ledger surrounded by gold coins and an oil lamp"
-              width="1408" height="768" loading="eager">
+              width="960" height="960" loading="eager">
           </div>
         </div>
 
@@ -139,171 +136,6 @@
       </svg>
     </div>
 
-    <!-- FINANCIAL PULSE -->
-    <section class="section financial-pulse" id="financial-pulse" data-animate>
-      <div class="container">
-        <p class="financial-pulse__eyebrow">Financial Pulse</p>
-        <h2 class="financial-pulse__h2">A score for your eyes only.</h2>
-        <p class="financial-pulse__sub">
-          Munshiji adds up your EPF, NPS, PPF, and whatever else you hold. All the maths runs on your device. No cloud sync, no bank login.
-        </p>
-        <div class="financial-pulse__blocks">
-          <div class="fp-block fp-block--teal">
-            <div class="fp-block__icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            </div>
-            <h3 class="fp-block__title">Liquidity</h3>
-            <p class="fp-block__category">Emergency Funds</p>
-            <p class="fp-block__desc">See how many months your liquid savings cover you. Most people should clear 6 months before they feel comfortable.</p>
-          </div>
-          <div class="fp-block fp-block--navy">
-            <div class="fp-block__icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 class="fp-block__title">Safety</h3>
-            <p class="fp-block__category">Insurance &amp; Debt</p>
-            <p class="fp-block__desc">Stack your insurance cover against what you owe. Most people underestimate this gap until something goes wrong.</p>
-          </div>
-          <div class="fp-block fp-block--sage">
-            <div class="fp-block__icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            </div>
-            <h3 class="fp-block__title">Growth</h3>
-            <p class="fp-block__category">Asset Allocation</p>
-            <p class="fp-block__desc">See how your wealth is spread across equity, debt, real estate, and gold, and whether the mix fits your age and risk appetite.</p>
-          </div>
-        </div>
-        <div class="financial-pulse__cta">
-          <button class="fp-cta-btn" type="button" aria-expanded="false" aria-controls="fp-calc-details">
-            How it's calculated
-            <svg class="fp-cta-btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-        <div class="fp-calc-details" id="fp-calc-details" hidden>
-          <div class="fp-calc-details__inner">
-            <div class="fp-calc-item">
-              <span class="fp-calc-item__label fp-calc-item__label--teal">Liquidity</span>
-              <p class="fp-calc-item__text">Liquid savings ÷ monthly expenses. Score rises as you approach 6 months coverage, caps there.</p>
-            </div>
-            <div class="fp-calc-item">
-              <span class="fp-calc-item__label fp-calc-item__label--navy">Safety</span>
-              <p class="fp-calc-item__text">Total insurance cover ÷ total outstanding debt. Score rises as cover-to-debt ratio improves.</p>
-            </div>
-            <div class="fp-calc-item">
-              <span class="fp-calc-item__label fp-calc-item__label--sage">Growth</span>
-              <p class="fp-calc-item__text">How close your equity/debt/real estate/gold split is to the ideal ratio for your age and risk profile.</p>
-            </div>
-            <p class="fp-calc-note">Each pillar scores 0–100. Final pulse = weighted average. All computation runs locally — no data leaves your device.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider" aria-hidden="true">
-      <svg viewBox="0 0 1200 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,15 C150,5 250,25 400,15 C550,5 650,25 800,15 C950,5 1050,25 1200,15" stroke="#B5553C"
-          stroke-width="1.5" fill="none" opacity="0.5" />
-      </svg>
-    </div>
-
-    <!-- THE PULSE OF YOUR WEALTH -->
-    <section class="section pulse-score" id="score" data-animate>
-      <div class="container">
-        <div class="pulse-score__header">
-          <p class="pulse-score__eyebrow">Your Financial Pulse</p>
-          <h2 class="pulse-score__h2">One number for your whole financial picture.</h2>
-          <p class="pulse-score__sub">Munshiji adds up your savings, debt, and goals into a single score. Runs entirely on your device.</p>
-        </div>
-
-        <div class="pulse-score__stage">
-          <div class="pulse-score__gauge">
-            <svg class="pulse-score__arc-svg" viewBox="0 0 200 118" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#B5553C" />
-                  <stop offset="50%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#6B8E6F" />
-                </linearGradient>
-              </defs>
-              <!-- Track -->
-              <circle cx="100" cy="100" r="85" fill="none" stroke="#e0e2e6" stroke-width="13"
-                stroke-dasharray="296.7 237.4" stroke-linecap="round"
-                transform="rotate(170 100 100)" />
-              <!-- Fill -->
-              <circle cx="100" cy="100" r="85" fill="none" stroke="url(#gaugeGrad)" stroke-width="13"
-                stroke-dasharray="0 534.1" stroke-linecap="round"
-                transform="rotate(170 100 100)" class="pulse-score__arc-fill" />
-            </svg>
-            <div class="pulse-score__number-wrap">
-              <div class="pulse-score__number">74<span class="pulse-score__denom">/100</span></div>
-              <div class="pulse-score__badge">
-                <span class="pulse-score__dot"></span> GOOD · Keep it up
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pulse-score__influences">
-          <div class="influence-card influence-card--savings">
-            <div class="influence-card__top">
-              <svg class="influence-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 3h12M6 8h12M6 13l8 8M6 8a6 6 0 0 0 0 5h3a6 6 0 0 0 0-5"/>
-              </svg>
-              <h3 class="influence-card__label">Savings</h3>
-              <span class="influence-tag influence-tag--good">Strong</span>
-            </div>
-            <div class="influence-card__metric">₹18,500 <span>/mo</span></div>
-            <p class="influence-card__desc">Saving 2.1× your monthly target. You're ahead.</p>
-            <div class="influence-bar-track">
-              <div class="influence-bar" style="--fill: 84%; --bar-color: #6B8E6F;"></div>
-            </div>
-          </div>
-
-          <div class="influence-card influence-card--debt">
-            <div class="influence-card__top">
-              <svg class="influence-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-                <line x1="1" y1="10" x2="23" y2="10"/>
-              </svg>
-              <h3 class="influence-card__label">Debt</h3>
-              <span class="influence-tag influence-tag--good">Healthy</span>
-            </div>
-            <div class="influence-card__metric">36% <span>debt ratio</span></div>
-            <p class="influence-card__desc">Debt-to-asset below 40%. Your solvency ratio is 2.1×.</p>
-            <div class="influence-bar-track">
-              <div class="influence-bar" style="--fill: 64%; --bar-color: #1b61c9;"></div>
-            </div>
-          </div>
-
-          <div class="influence-card influence-card--goals">
-            <div class="influence-card__top">
-              <svg class="influence-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <circle cx="12" cy="12" r="6"/>
-                <circle cx="12" cy="12" r="2"/>
-              </svg>
-              <h3 class="influence-card__label">Goals</h3>
-              <span class="influence-tag influence-tag--ok">On Track</span>
-            </div>
-            <div class="influence-card__metric">68% <span>complete</span></div>
-            <p class="influence-card__desc">Emergency fund 7 months away from target. SIP is close to where it should be.</p>
-            <div class="influence-bar-track">
-              <div class="influence-bar" style="--fill: 68%; --bar-color: #f59e0b;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="section-divider" aria-hidden="true">
-      <svg viewBox="0 0 1200 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,15 C150,5 250,25 400,15 C550,5 650,25 800,15 C950,5 1050,25 1200,15" stroke="#B5553C"
-          stroke-width="1.5" fill="none" opacity="0.5" />
-      </svg>
-    </div>
-
     <!-- PROBLEM FRAMING -->
     <section class="section problem" data-animate>
       <div class="container">
@@ -325,6 +157,35 @@
       </div>
     </section>
 
+    <!-- HOW IT WORKS: MONTHLY CHECK-IN -->
+    <section class="section how" id="how-it-works" data-animate>
+      <div class="container">
+        <h2 class="problem__h2">Once a month. One form.</h2>
+        <div class="problem__grid">
+          <div class="problem__item">
+            <p class="problem__lead">1. Check in.</p>
+            <p>On one form, enter each account's balance, what your investments are worth, what you still owe on loans, and what you earned and invested this month.</p>
+          </div>
+          <div class="problem__item">
+            <p class="problem__lead">2. Munshiji does the sums.</p>
+            <p>Spending is worked out for you: opening balance + income − invested − closing balance. Logging every chai is optional.</p>
+          </div>
+          <div class="problem__item">
+            <p class="problem__lead">3. See the whole household.</p>
+            <p>Net worth, goals and a monthly summary for each profile (you, your spouse, your parents) and for the family combined.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,15 C150,5 250,25 400,15 C550,5 650,25 800,15 C950,5 1050,25 1200,15" stroke="#B5553C"
+          stroke-width="1.5" fill="none" opacity="0.5" />
+      </svg>
+    </div>
+
     <!-- FEATURE OVERVIEW -->
     <section class="section features" id="features" data-animate>
       <div class="container">
@@ -341,7 +202,7 @@
               </svg>
               <h3>Accounts</h3>
             </div>
-            <p>Banks, wallets, and cash in one place.</p>
+            <p>Bank accounts, cash and credit cards in one place. Pick your bank from a built-in list.</p>
           </div>
 
           <div class="feature-tile">
@@ -353,7 +214,7 @@
               </svg>
               <h3>Assets</h3>
             </div>
-            <p>Mutual funds, stocks, gold, real estate.</p>
+            <p>Mutual funds, stocks, FDs, RDs, PPF, EPF, NPS and gold. Track SIPs and update values by hand.</p>
           </div>
 
           <div class="feature-tile">
@@ -363,9 +224,9 @@
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                 <line x1="1" y1="10" x2="23" y2="10" />
               </svg>
-              <h3>Liabilities</h3>
+              <h3>Loans</h3>
             </div>
-            <p>Loans, credit cards, and EMIs tracked in one place.</p>
+            <p>Home, car, personal and education loans with rate, tenure and EMI. Money you've lent to others, too.</p>
           </div>
 
           <div class="feature-tile">
@@ -378,18 +239,21 @@
               </svg>
               <h3>Goals</h3>
             </div>
-            <p>Set a target. Munshiji tells you how many months until you get there, and updates it each month.</p>
+            <p>Set a target and fund it with a share of specific assets. Progress follows their values every month.</p>
           </div>
 
           <div class="feature-tile">
             <div class="feature-tile__header">
               <svg class="feature-tile__icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
-              <h3>Insurance</h3>
+              <h3>Household</h3>
             </div>
-            <p>Policies, premiums, and coverage gaps, all in one view.</p>
+            <p>A profile for each family member, each with their own login, plus one combined view.</p>
           </div>
 
           <div class="feature-tile">
@@ -405,9 +269,9 @@
                 <line x1="4.93" y1="19.07" x2="7.76" y2="16.24" />
                 <line x1="16.24" y1="7.76" x2="19.07" y2="4.93" />
               </svg>
-              <h3>Insights</h3>
+              <h3>Reports</h3>
             </div>
-            <p>Personalised analysis, all on your device.</p>
+            <p>Income, spending and investing each month, as amounts and as a share of income.</p>
           </div>
 
         </div>
@@ -470,7 +334,7 @@
           </div>
           <div class="privacy__item">
             <h3>How your data enters Munshiji</h3>
-            <p>Manual entry, processed on-device. You decide what goes in. You own what comes out.</p>
+            <p>You type it in at the monthly check-in. You decide what goes in. You own what comes out.</p>
           </div>
         </div>
       </div>
@@ -481,39 +345,7 @@
       <div class="container insights__inner">
 
         <div class="insights__mockup">
-          <div class="insight-frame" aria-label="Sample Munshiji insight: SIP gap analysis" role="img">
-            <div class="insight-frame__titlebar">
-              <span class="insight-frame__dot"></span>
-              <span class="insight-frame__dot"></span>
-              <span class="insight-frame__dot"></span>
-              <span class="insight-frame__title">Munshiji Insight</span>
-            </div>
-            <div class="insight-frame__body">
-              <p class="insight-frame__tag">Retirement Goal &middot; SIP</p>
-              <p class="insight-frame__headline">At your current SIP rate, your retirement goal is <strong>18 months
-                  short.</strong></p>
-              <p class="insight-frame__detail">Increasing your SIP from <span class="insight-amount">₹12,000</span> to
-                <span class="insight-amount insight-amount--target">₹14,500/mo</span> closes the gap.
-              </p>
-              <div class="insight-bars">
-                <div class="insight-bar-row">
-                  <span class="insight-bar-label">Current</span>
-                  <div class="insight-bar-track">
-                    <div class="insight-bar insight-bar--current"></div>
-                  </div>
-                </div>
-                <div class="insight-bar-row">
-                  <span class="insight-bar-label">Target</span>
-                  <div class="insight-bar-track">
-                    <div class="insight-bar insight-bar--target"></div>
-                  </div>
-                </div>
-              </div>
-              <p class="insight-frame__footer">Calculated entirely on your device.</p>
-            </div>
-          </div>
-
-          <div class="insight-frame insight-frame--goals" aria-label="Sample Munshiji insight: Emergency fund goal tracker" role="img">
+          <div class="insight-frame" aria-label="Sample Munshiji insight: Emergency fund goal tracker" role="img">
             <div class="insight-frame__titlebar">
               <span class="insight-frame__dot"></span>
               <span class="insight-frame__dot"></span>
@@ -523,7 +355,7 @@
             <div class="insight-frame__body">
               <p class="insight-frame__tag">Emergency Fund &middot; Goal Tracker</p>
               <p class="insight-frame__headline">You're <strong>68% of the way</strong> to your Emergency Fund.</p>
-              <p class="insight-frame__detail">At your current savings rate, you'll reach <span class="insight-amount insight-amount--target">₹10L</span> in <strong>7 months</strong>.</p>
+              <p class="insight-frame__detail">Funded by <span class="insight-amount">50%</span> of your FD and <span class="insight-amount">50%</span> of a liquid fund. Updated at every check-in.</p>
               <div class="insight-goal-progress">
                 <div class="insight-goal-track">
                   <div class="insight-goal-bar"></div>
@@ -543,10 +375,10 @@
           <p class="insights__munshi-voice">"Let me examine these numbers more carefully…" — your Munshi</p>
           <ul class="insights__list">
             <li>
-              Every projection runs in your browser. Nothing leaves your machine.
+              Every figure is worked out on your own machine. Nothing leaves it.
             </li>
             <li>
-              SIPs, PPF, NPS, ELSS, FDs, gold bonds. Munshiji knows how Indian personal finance actually works.
+              SIPs, PPF, EPF, NPS, FDs, RDs, gold. Munshiji knows how Indian households actually save.
             </li>
             <li>
               Insights come from your actual ledger, not averages or sponsored recommendations.
@@ -574,54 +406,43 @@
             <aside class="app-preview__sidebar">
               <div class="app-preview__sidebar-item app-preview__sidebar-item--active">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg>
                 Dashboard
               </div>
               <div class="app-preview__sidebar-item">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                  <polyline points="17 6 23 6 23 12" />
-                </svg>
-                Assets
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>
+                Check-ins
               </div>
               <div class="app-preview__sidebar-item">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
-                  <line x1="1" y1="10" x2="23" y2="10" />
-                </svg>
-                Liabilities
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22" /><line x1="6" y1="18" x2="6" y2="11" /><line x1="10" y1="18" x2="10" y2="11" /><line x1="14" y1="18" x2="14" y2="11" /><line x1="18" y1="18" x2="18" y2="11" /><polygon points="12 2 20 7 4 7" /></svg>
+                Accounts
               </div>
               <div class="app-preview__sidebar-item">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <circle cx="12" cy="12" r="6" />
-                  <circle cx="12" cy="12" r="2" />
-                </svg>
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></svg>
+                Transactions
+              </div>
+              <div class="app-preview__sidebar-item">
+                <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
+                Loans
+              </div>
+              <div class="app-preview__sidebar-item">
+                <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
                 Goals
               </div>
               <div class="app-preview__sidebar-item">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                Insurance
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg>
+                Monthly commitments
               </div>
               <div class="app-preview__sidebar-item">
                 <svg class="app-preview__sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="2" x2="12" y2="6" />
-                  <line x1="12" y1="18" x2="12" y2="22" />
-                  <line x1="4.93" y1="4.93" x2="7.76" y2="7.76" />
-                  <line x1="2" y1="12" x2="6" y2="12" />
-                </svg>
-                Insights
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+                Reports
               </div>
             </aside>
             <div class="app-preview__content">
@@ -722,44 +543,35 @@
           <details class="faq__item">
             <summary class="faq__question">What happens to my data if my machine crashes?</summary>
             <div class="faq__answer">
-              <p>You can export an encrypted backup whenever you want and restore it on any machine. We don't hold a copy.</p>
+              <p>Munshiji backs up automatically every day and keeps the last seven. You can also download a backup at any time and restore it on any machine. We don't hold a copy.</p>
             </div>
           </details>
 
           <details class="faq__item">
-            <summary class="faq__question">Does it support Indian banks and instruments like SIP, PPF, NPS, ELSS?
-            </summary>
+            <summary class="faq__question">Does it support Indian banks and instruments like SIP, PPF, NPS, EPF?</summary>
             <div class="faq__answer">
-              <p>Yes. SIPs, PPF, NPS, ELSS, FDs, RDs, gold bonds, real estate. Indian number formatting (₹1,00,000) throughout.</p>
+              <p>Yes. Indian banks, brokerages and mutual funds come built in. Track SIPs, PPF, EPF, NPS, FDs, RDs, stocks and gold, with Indian number formatting (₹1,00,000) throughout.</p>
             </div>
           </details>
-
-          <!-- <details class="faq__item">
-            <summary class="faq__question">Is Munshiji open source?</summary>
-            <div class="faq__answer">
-              <p>We are evaluating open-sourcing the core engine. Updates will be posted here. Our privacy commitment is
-                unconditional regardless of open-source status.</p>
-            </div>
-          </details> -->
 
           <details class="faq__item">
             <summary class="faq__question">How is this different from Walnut, MoneyView, or INDmoney?</summary>
             <div class="faq__answer">
-              <p>Those apps need your SMS or account access, and your data goes to their servers. Munshiji doesn't connect to anything. We also go deeper on assets, insurance, and goals than most transaction trackers.</p>
+              <p>Those apps need your SMS or account access, and your data goes to their servers. Munshiji doesn't connect to anything. And you don't have to log every transaction: a monthly check-in of balances is enough.</p>
             </div>
           </details>
 
           <details class="faq__item">
             <summary class="faq__question">Does it run on my laptop or desktop?</summary>
             <div class="faq__answer">
-              <p>Yes, that's the main use case. It runs in your browser on any laptop or desktop. You can also self-host it. Mobile browsers work too.</p>
+              <p>Yes. It runs on macOS, Windows and Linux. You download one file (or use Docker), and it opens in your browser on that machine.</p>
             </div>
           </details>
 
           <details class="faq__item">
             <summary class="faq__question">How do I import existing data?</summary>
             <div class="faq__answer">
-              <p>Currently, you enter data manually. File import (CSV/Excel) and bank statement parsing are on the roadmap.</p>
+              <p>You enter numbers by hand, once a month at check-in. There's no import yet. You can export your data as CSV at any time.</p>
             </div>
           </details>
 
@@ -803,7 +615,7 @@
 
         <div class="footer__brand">
           <div class="footer__mark">
-            <img src="public/munshiji.png" alt="" aria-hidden="true" width="1408" height="768" loading="lazy">
+            <img src="public/munshiji-mark.webp" alt="" aria-hidden="true" width="44" height="44" loading="lazy">
           </div>
           <div>
             <p class="footer__wordmark">Munshiji</p>
