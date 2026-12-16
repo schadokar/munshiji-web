@@ -1,0 +1,5 @@
+{{- /* {{< shot "dashboard" "Alt text" >}}: a screenshot from static/media/<name>.png (make docs-capture in munshiji).
+       Add "card" as a third argument for the small sign-in/setup card images, shown narrower. */ -}}
+<figure class="mj-shot{{ with .Get 2 }} mj-shot--{{ . }}{{ end }}">
+  <img src="{{ printf "media/%s.png" (.Get 0) | relURL }}" alt="{{ .Get 1 }}" loading="lazy">
+</figure>

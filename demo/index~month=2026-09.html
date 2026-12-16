@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Dashboard · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg>Dashboard</a>
+      <a href="/demo/checkins/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clipboard-check"/></svg>Check-ins</a>
+      <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Accounts</a>
+      <a href="/demo/transactions/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-left-right"/></svg>Transactions</a>
+      <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a>
+      <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</a>
+      <a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Monthly commitments</a>
+      <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg>Reports</a>
+      <hr><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 13:48</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">779d8b0-dirty · 779d8b0</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2f">Household</a><a href="/demo/scope?to=p-1-meera&next=%2f">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2f">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      <a class="btn" data-testid="checkin-btn" href="/demo/checkins/new/">+ Check-in</a>
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Dashboard</h1></div></div>
+      
+
+<div class="pagehead">
+  <span class="monthnav">
+    <a data-testid="month-prev" href="/demo/index~month=2026-08.html">‹</a><b>Sep 2026</b>
+    <a data-testid="month-next" href="/demo/index~month=2026-10.html">›</a>
+  </span>
+  <span class="spacer"></span>
+  
+</div>
+
+<div class="kpis">
+  
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--accent)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-scale"/></svg>Net worth</div>
+    <div class="value" data-testid="nw-value" data-paise="40720000" title="₹4,07,200">₹4,07,200 <small class="short" data-testid="nw-value-short">₹4.1 L</small></div>
+    <div class="delta good" data-testid="nw-delta">▲ ₹79,800 this month</div>
+    </div>
+
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--income)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-wallet"/></svg>Assets</div>
+    <div class="value" data-testid="nw-assets" data-paise="120690000" title="₹12,06,900">₹12,06,900 <small class="short" data-testid="nw-assets-short">₹12.1 L</small></div>
+    <div class="delta good" data-testid="kpi-assets-delta">▲ ₹75,300 this month</div>
+    </div>
+
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--spending)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-down"/></svg>Liabilities</div>
+    <div class="value" data-testid="nw-liabilities" data-paise="79970000" title="₹7,99,700">₹7,99,700 <small class="short" data-testid="nw-liabilities-short">₹8.0 L</small></div>
+    <div class="delta good" data-testid="kpi-liabilities-delta">▼ ₹4,500 this month</div>
+    </div>
+
+  
+  
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--income)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-down-to-line"/></svg>Income</div>
+    <div class="value" data-testid="kpi-income" data-paise="16000000" title="₹1,60,000">₹1,60,000 <small class="short" data-testid="kpi-income-short">₹1.6 L</small></div>
+    <div class="delta bad" data-testid="kpi-income-delta">▼ 4.8% vs Aug</div>
+    </div>
+
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--spending)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-up-from-line"/></svg>Spent</div>
+    <div class="value" data-testid="kpi-spent" data-paise="8750000" title="₹87,500">₹87,500</div>
+    <div class="delta good" data-testid="kpi-spent-delta">▼ 10.3% vs Aug</div>
+    </div>
+
+  <div class="card kpi"><div class="label"><i class="sq" style="background:var(--cash)"></i><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-piggy-bank"/></svg>Savings rate</div>
+    <div class="value" data-testid="kpi-rate">52%</div>
+    <div class="delta muted">(invested + loan principal + added to cash) ÷ income</div></div>
+  
+</div>
+
+<div class="dashgrid">
+<div class="dashmain">
+
+<div class="card">
+  <div class="funnel-head"><h3><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-funnel"/></svg>Where the money went</h3><span class="muted" data-testid="funnel-note">Arjun 30 Sep · Meera 30 Sep</span></div>
+  
+  <div id="sankey" role="img" aria-label="Cash-flow funnel"></div>
+  <script type="application/json" id="sankey-data">{"nodes":[{"name":"Income","colour":"#18181b","label":"Income + withdrawals ₹1.7 L","side":"middle"},{"name":"Salary","colour":"#16a34a","label":"Salary  ₹1.6 L","side":"left"},{"name":"Withdrawals","colour":"#16a34a","label":"Withdrawals  ₹10,000","side":"left"},{"name":"Dining out","colour":"#e11d48","label":"Dining out  ₹4,000 · 2%","side":"right"},{"name":"Family transfer","colour":"#e11d48","label":"Family transfer  ₹10,000 · 6%","side":"right"},{"name":"Groceries","colour":"#e11d48","label":"Groceries  ₹17,000 · 10%","side":"right"},{"name":"Health","colour":"#e11d48","label":"Health  ₹7,000 · 4%","side":"right"},{"name":"Rent","colour":"#e11d48","label":"Rent  ₹25,000 · 15%","side":"right"},{"name":"Transport","colour":"#e11d48","label":"Transport  ₹3,000 · 2%","side":"right"},{"name":"Utilities","colour":"#e11d48","label":"Utilities  ₹7,000 · 4%","side":"right"},{"name":"Untracked","colour":"#a1a1aa","label":"Untracked  ₹9,000 · 5%","side":"right"},{"name":"Loan interest","colour":"#d97706","label":"Loan interest  ₹5,500 · 3%","side":"right"},{"name":"Invested","colour":"#2563eb","label":"Invested  ₹10,000 · 6%","side":"right"},{"name":"Loan principal repaid","colour":"#d97706","label":"Loan principal repaid  ₹6,500 · 4%","side":"right"},{"name":"Added to cash","colour":"#0d9488","label":"Added to cash  ₹66,000 · 39%","side":"right"}],"links":[{"source":"Salary","target":"Income","value":16000000},{"source":"Withdrawals","target":"Income","value":1000000},{"source":"Income","target":"Dining out","value":400000},{"source":"Income","target":"Family transfer","value":1000000},{"source":"Income","target":"Groceries","value":1700000},{"source":"Income","target":"Health","value":700000},{"source":"Income","target":"Rent","value":2500000},{"source":"Income","target":"Transport","value":300000},{"source":"Income","target":"Utilities","value":700000},{"source":"Income","target":"Untracked","value":900000},{"source":"Income","target":"Loan interest","value":550000},{"source":"Income","target":"Invested","value":1000000},{"source":"Income","target":"Loan principal repaid","value":650000},{"source":"Income","target":"Added to cash","value":6600000}]}</script>
+  <p class="muted funnel-note"><i class="sq" style="background:var(--untracked)"></i> Untracked = spending worked out from balances but not matched to any transaction</p>
+  
+</div>
+
+  <div class="card">
+    <h3 class="cardtitle"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-line"/></svg>Net worth trend (12 months)</h3>
+    <div id="nwchart" role="img" aria-label="Net worth, assets and liabilities, 12 months"></div>
+    <script type="application/json" id="nw-data">{"labels":["Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026"],"assets":[0,0,0,0,0,0,0,0,98200000,106130000,113160000,120690000],"liabilities":[0,0,0,0,0,0,0,0,81200000,81160000,80420000,79970000],"values":[0,0,0,0,0,0,0,0,17000000,24970000,32740000,40720000]}</script>
+  </div>
+</div>
+<aside>
+  <div class="card">
+    <div class="goalhead"><h3><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</h3><a class="muted" href="/demo/goals/">All goals →</a></div>
+    
+    <div class="gitem" data-testid="goal">
+      <div class="gtop"><span class="gname">Emergency fund</span><span>46%</span></div>
+      <div class="bar"><i style="width:46%"></i></div>
+      <div class="muted">₹2.8 L of ₹6.0 L · Dec 2027 · Meera &#43; Arjun</div>
+    </div>
+    
+    <div class="gitem" data-testid="goal">
+      <div class="gtop"><span class="gname">Retirement corpus</span><span>26%</span></div>
+      <div class="bar"><i style="width:26%"></i></div>
+      <div class="muted">₹3.9 L of ₹15.0 L · Dec 2036 · Meera</div>
+    </div>
+    
+  </div>
+</aside>
+</div>
+<script src="/demo/static/js/charts.js" defer></script>
+
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+<header class="dhead pinned"><h2>New goal</h2><span class="spacer"></span><button type="button" class="secondary" data-close>Cancel</button><button type="submit" id="save" form="goalform">Save goal</button></header>
+<form id="goalform" class="dbody" method="post" action="/demo/goals" hx-post="/demo/goals" hx-target="#drawer-body">
+  <input type="hidden" name="id" value="">
+  <input type="hidden" name="prev" value="p-1-meera">
+  <label class="field"><span>Name</span><input name="name" value=""></label>
+  <div class="two">
+    <label class="field"><span>Target (₹)</span><input name="target" value="" inputmode="decimal" hx-post="/demo/goals/preview" hx-trigger="input changed delay:250ms" hx-include="#goalform" hx-target="#gsum" hx-swap="outerHTML"></label>
+    <label class="field"><span>Target date (optional)</span><input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="date" value=""></label>
+  </div>
+  <label class="field"><span>Milestone (₹, optional)</span><input name="milestone" value="" inputmode="decimal"></label>
+  <div class="field"><span>Members: whose accounts can fund it</span></div>
+  <div class="members"><label style="background:color-mix(in srgb,hsl(217 70% 30%) 14%,var(--surface))"><input type="checkbox" name="member" value="p-1-meera" checked hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">Meera</label><label style="background:var(--surface)"><input type="checkbox" name="member" value="p-2-arjun" hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">Arjun</label></div>
+  
+  
+  <div class="field"><span>Funding: % of each account's value</span></div>
+  <div class="atable">
+    <div class="ar h"><span>Account</span><span>Value</span><span>Used by others</span><span class="r">This %</span><span></span></div>
+    
+  </div>
+  <select name="add" aria-label="Add account" hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">
+    <option value="">Add account…</option>
+    <option value="a-m-idx">Blue Chip Index Fund · ₹1.8 L · 0% used by others · Meera</option><option value="a-m-sav">Salary account · ₹3.1 L · 50% used by others · Meera</option><option value="a-m-fd">Tax-saver FD · ₹2.1 L · 0% used by others · Meera</option>
+    <optgroup label="Fully used by other goals"><option value="a-m-mid" disabled>Midcap Growth Fund · ₹83,000 · 100% used by others · Meera</option><option value="a-m-ppf" disabled>PPF · ₹3.1 L · 100% used by others · Meera</option></optgroup>
+  </select>
+  <p class="hint">Only cash and investment accounts of the members are listed. Money lent, cards and loans can't fund a goal.</p>
+  <div class="summary" id="gsum">
+  <div><span>Funded now</span><b>₹0</b></div>
+  <div><span>Target</span><span>₹0</span></div>
+  <div><span>Progress</span><span>0%</span></div>
+  
+</div>
+  
+</form>
+

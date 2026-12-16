@@ -1,0 +1,11 @@
+
+<header class="dhead"><h2>Edit category</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form class="dbody" method="post" action="/demo/settings/categories" hx-post="/demo/settings/categories" hx-target="#drawer-body">
+  <input type="hidden" name="id" value="c-groceries">
+  
+  <label class="field"><span>Name</span><input name="name" value="Groceries" autocomplete="off"></label>
+  <label class="field"><span>Type</span><select name="type" aria-label="Type"><option value="expense" selected>Expense</option><option value="income">Income</option></select></label>
+  
+  
+  <footer class="dfoot"><span class="spacer"></span><button type="button" class="secondary" data-close>Cancel</button><button type="submit">Save</button></footer>
+</form>

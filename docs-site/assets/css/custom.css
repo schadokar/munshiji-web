@@ -1,0 +1,18 @@
+/* Match munshiji.xyz: primary #1b61c9, Inter. */
+:root {
+  --primary-hue: 216deg;
+  --primary-saturation: 76%;
+  --primary-lightness: 45%;
+}
+body {
+  font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mj-shot { margin: 1.5rem 0; }
+.mj-shot img, .mj-shot video {
+  width: 100%; height: auto; display: block;
+  border: 1px solid #e0e2e6; border-radius: 10px;
+}
+.mj-demo { margin: 1rem 0 1.5rem; font-size: .95rem; color: #6b7280; }
+.mj-demo a { font-weight: 600; color: #1b61c9; margin-right: .4rem; }
+.mj-shot--card img { max-width: 420px; }

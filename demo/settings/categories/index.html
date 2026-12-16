@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Settings · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg>Dashboard</a>
+      <a href="/demo/checkins/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clipboard-check"/></svg>Check-ins</a>
+      <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Accounts</a>
+      <a href="/demo/transactions/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-left-right"/></svg>Transactions</a>
+      <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a>
+      <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</a>
+      <a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Monthly commitments</a>
+      <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg>Reports</a>
+      <hr><a href="/demo/settings/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 13:48</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">779d8b0-dirty · 779d8b0</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2fsettings%2fcategories">Household</a><a href="/demo/scope?to=p-1-meera&next=%2fsettings%2fcategories">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2fsettings%2fcategories">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      <a class="btn" data-testid="checkin-btn" href="/demo/checkins/new/">+ Check-in</a>
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Settings</h1></div></div>
+      
+<div class="setwrap">
+  <div class="card setnav" role="navigation" aria-label="Settings sections" data-testid="set-menu">
+    <a data-key="mylogin" href="/demo/settings/mylogin/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-user-round"/></svg>My login</span></a><a data-key="profiles" href="/demo/settings/profiles/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-users"/></svg>Profiles</span></a><a data-key="tags" href="/demo/settings/tags/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-tag"/></svg>Tags</span></a><a data-key="categories" href="/demo/settings/categories/" class="on"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shapes"/></svg>Categories</span></a><hr><a data-key="logins" href="/demo/settings/logins/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-key-round"/></svg>Logins</span><span class="own">owner</span></a><a data-key="backup" href="/demo/settings/backup/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-database-backup"/></svg>Backup &amp; data</span><span class="own">owner</span></a><hr><a data-key="market" href="/demo/settings/market/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-globe"/></svg>Market</span></a>
+  </div>
+  <div class="setpanel">
+  
+  <section class="card"><div class="card-h"><h2>Categories</h2>
+    <span class="seg"><a class="on" href="/demo/settings/categories/index~type=expense.html">Expense</a><a class="" href="/demo/settings/categories/index~type=income.html">Income</a></span>
+    <span class="spacer"></span><button type="button" hx-get="/demo/settings/drawer/index~kind=category_type=expense.html" hx-target="#drawer-body">&#43; Add category</button></div>
+    <div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-utensils"/></svg><b>Dining out</b><small>5 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-dining-out.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-dining-out"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-graduation-cap"/></svg><b>Education</b><small>no uses yet</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-education.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-education"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clapperboard"/></svg><b>Entertainment</b><small>1 use</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-entertainment.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-entertainment"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-hand-coins"/></svg><b>Family transfer</b><small>5 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-family-transfer.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-family-transfer"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shopping-basket"/></svg><b>Groceries</b><small>10 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-groceries.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-groceries"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-heart-pulse"/></svg><b>Health</b><small>1 use</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-health.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-health"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shield-check"/></svg><b>Insurance</b><small>1 use</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-insurance.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-insurance"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><b>Other</b><small>no uses yet</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-other.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-other"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-house"/></svg><b>Rent</b><small>5 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-rent.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-rent"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shopping-bag"/></svg><b>Shopping</b><small>2 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-shopping.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-shopping"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-bus"/></svg><b>Transport</b><small>6 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-transport.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-transport"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-plane"/></svg><b>Travel</b><small>1 use</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-travel.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-travel"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div><div class="srow" data-testid="set-row"><div><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-zap"/></svg><b>Utilities</b><small>10 uses</small></div>
+      <button type="button" class="link" hx-get="/demo/settings/drawer/index~kind=category_type=expense_id=c-utilities.html" hx-target="#drawer-body">Edit</button>
+      <form method="post" action="/demo/settings/categories/archive"><input type="hidden" name="id" value="c-utilities"><input type="hidden" name="type" value="expense"><input type="hidden" name="archived" value="1"><button type="submit" class="link">Archive</button></form></div>
+    <div class="sblock muted">Seeded from the India pack, then yours to edit. Archived categories stay on old expenses but are not offered for new ones.</div>
+  </section>
+  
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Settings"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+<script src="/demo/static/js/settings.js" defer></script>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

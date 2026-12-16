@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Settings · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg>Dashboard</a>
+      <a href="/demo/checkins/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clipboard-check"/></svg>Check-ins</a>
+      <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Accounts</a>
+      <a href="/demo/transactions/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-left-right"/></svg>Transactions</a>
+      <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a>
+      <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</a>
+      <a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Monthly commitments</a>
+      <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg>Reports</a>
+      <hr><a href="/demo/settings/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 13:48</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">779d8b0-dirty · 779d8b0</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2fsettings%2fbackup">Household</a><a href="/demo/scope?to=p-1-meera&next=%2fsettings%2fbackup">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2fsettings%2fbackup">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      <a class="btn" data-testid="checkin-btn" href="/demo/checkins/new/">+ Check-in</a>
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Settings</h1></div></div>
+      
+<div class="setwrap">
+  <div class="card setnav" role="navigation" aria-label="Settings sections" data-testid="set-menu">
+    <a data-key="mylogin" href="/demo/settings/mylogin/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-user-round"/></svg>My login</span></a><a data-key="profiles" href="/demo/settings/profiles/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-users"/></svg>Profiles</span></a><a data-key="tags" href="/demo/settings/tags/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-tag"/></svg>Tags</span></a><a data-key="categories" href="/demo/settings/categories/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shapes"/></svg>Categories</span></a><hr><a data-key="logins" href="/demo/settings/logins/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-key-round"/></svg>Logins</span><span class="own">owner</span></a><a data-key="backup" href="/demo/settings/backup/" class="on"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-database-backup"/></svg>Backup &amp; data</span><span class="own">owner</span></a><hr><a data-key="market" href="/demo/settings/market/"><span><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-globe"/></svg>Market</span></a>
+  </div>
+  <div class="setpanel">
+  
+  <section class="card"><div class="card-h"><h2>Backup &amp; data</h2></div>
+    <div class="sblock"><h3>Backup now</h3><p class="muted">Downloads one .zip: database snapshot, your custom instruments, and a manifest.</p>
+      <a class="btn btn-secondary" href="/demo/settings/backup/download" data-testid="download">Download backup</a></div>
+    <form method="post" action="/demo/settings/backup/auto" class="sblock"><h3>Automatic daily backup</h3>
+      
+      <div class="inline"><label class="field"><span>Folder</span><input name="folder" value="/var/folders/ty/xr1m7qyj2sdc6bb5kms4lg740000gn/T/munshiji-e2e-s5X4lO/demo/backups" class="wideinput"></label>
+        <label class="field"><span>Keep last</span><input name="keep" value="7" class="narrow" inputmode="numeric"></label><button type="submit">Save</button></div>
+      <div class="recent"><div class="kv" data-testid="backup-item"><span>munshiji-20261216-134829.zip</span><span class="muted">16 Dec 2026 13:48</span></div></div></form>
+    <form method="post" action="/demo/settings/backup/restore" enctype="multipart/form-data" class="sblock"><h3>Restore</h3>
+      <div class="warning">⚠ Restore replaces <b>all</b> current data. A safety snapshot of today's data is taken first. Backups from a newer app version are refused.</div>
+      
+      <div class="inline"><label class="field"><span>Backup file</span><input type="file" name="file" accept=".zip"></label>
+        <label class="field"><span>Type RESTORE to confirm</span><input name="confirm" placeholder="RESTORE" data-confirm="RESTORE" autocomplete="off" class="narrow"></label>
+        <button type="submit" class="danger" data-testid="restore" disabled>Restore</button></div></form>
+    <form method="get" action="/demo/settings/backup/export" class="sblock"><h3>Export CSV</h3><p class="muted">Transactions and investment flows.</p>
+      <div class="inline"><label class="field"><span>From</span><input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="from" value="2026-06"></label>
+        <label class="field"><span>To</span><input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="to" value="2026-11"></label>
+        <label class="field"><span>Profile</span><select name="profile"><option value="all">All profiles</option><option value="p-1-meera">Meera</option><option value="p-2-arjun">Arjun</option></select></label>
+        <button type="submit">Export</button></div></form>
+  </section>
+
+  
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Settings"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+<script src="/demo/static/js/settings.js" defer></script>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

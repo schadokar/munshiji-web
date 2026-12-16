@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Reports · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg>Dashboard</a>
+      <a href="/demo/checkins/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clipboard-check"/></svg>Check-ins</a>
+      <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Accounts</a>
+      <a href="/demo/transactions/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-left-right"/></svg>Transactions</a>
+      <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a>
+      <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</a>
+      <a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Monthly commitments</a>
+      <a href="/demo/reports/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg>Reports</a>
+      <hr><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 13:48</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">779d8b0-dirty · 779d8b0</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2freports">Household</a><a href="/demo/scope?to=p-1-meera&next=%2freports">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2freports">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      <a class="btn" data-testid="checkin-btn" href="/demo/checkins/new/">+ Check-in</a>
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Reports</h1></div></div>
+      
+<div class="pagehead">
+  <span class="tabs"><a class="tab on" href="/demo/reports/index~tab=summary.html">Monthly summary</a><a class="tab" href="/demo/reports/index~tab=timeline.html">Account timeline</a></span>
+  <span class="spacer"></span>
+  
+  <form method="get" action="/demo/reports" class="range"><input type="hidden" name="tab" value="summary">
+    <label>From <input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="from" value="2026-06"></label>
+    <label>To <input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="to" value="2026-11"></label><button type="submit">Apply</button></form>
+  
+</div>
+
+
+
+<div class="card panel">
+  <div class="legend"><span><i class="sq" style="background:#16a34a"></i>Income</span><span><i class="sq" style="background:#e11d48"></i>Spent</span><span><i class="sq" style="background:#2563eb"></i>Invested</span><span><i class="sq" style="background:#d97706"></i>Loan principal repaid</span></div>
+  <div id="bars" role="img" aria-label="Income, spent, invested and loan principal repaid per month"></div>
+  <script type="application/json" id="bars-data">{"labels":["Jun","Jul","Aug","Sep","Oct","Nov"],"series":[{"name":"Income","colour":"#16a34a","data":[0,16000000,16800000,16000000,16800000,16000000]},{"name":"Spent","colour":"#e11d48","data":[0,8660000,9760000,8750000,10050000,9140000]},{"name":"Invested","colour":"#2563eb","data":[0,1000000,1000000,1000000,1000000,1000000]},{"name":"Loan principal repaid","colour":"#d97706","data":[0,640000,640000,650000,650000,660000]}],"max":20000000,"interval":10000000}</script>
+</div>
+<div class="card tablecard">
+  <table class="rtable">
+    <thead data-testid="sum-head"><tr><th>Month</th><th>Income</th><th>Spent<span class="sub">tracked / untracked (excl. interest)</span></th><th>Loan interest<span class="sub">part of spent</span></th><th>Invested</th><th>Loan principal repaid</th><th>Added to cash</th><th>Spent % of income</th><th>Invested % of income</th><th>Principal % of income</th></tr></thead>
+    <tbody>
+    <tr data-testid="sum-row">
+      <td>Nov 2026</td>
+      
+      <td data-col="income">₹1,60,000</td>
+      <td data-col="spent">₹91,400 <span class="sub">₹77,500 / ₹8,500</span></td>
+      <td data-col="interest">₹5,400</td>
+      <td data-col="invested">₹10,000</td>
+      <td data-col="principal">₹6,600</td>
+      <td data-col="cash">₹52,000</td>
+      <td data-col="spent-pct">57%<span class="pctbar"><i style="width:57%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">6%<span class="pctbar"><i style="width:6%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">4%<span class="pctbar"><i style="width:4%;background:var(--loans)"></i></span></td>
+      
+    </tr><tr data-testid="sum-row">
+      <td>Oct 2026</td>
+      
+      <td data-col="income">₹1,68,000</td>
+      <td data-col="spent">₹1,00,500 <span class="sub">₹86,500 / ₹8,500</span></td>
+      <td data-col="interest">₹5,500</td>
+      <td data-col="invested">₹10,000</td>
+      <td data-col="principal">₹6,500</td>
+      <td data-col="cash">₹51,000</td>
+      <td data-col="spent-pct">60%<span class="pctbar"><i style="width:60%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">6%<span class="pctbar"><i style="width:6%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">4%<span class="pctbar"><i style="width:4%;background:var(--loans)"></i></span></td>
+      
+    </tr><tr data-testid="sum-row">
+      <td>Sep 2026</td>
+      
+      <td data-col="income">₹1,60,000</td>
+      <td data-col="spent">₹87,500 <span class="sub">₹73,000 / ₹9,000</span></td>
+      <td data-col="interest">₹5,500</td>
+      <td data-col="invested">₹10,000</td>
+      <td data-col="principal">₹6,500</td>
+      <td data-col="cash">₹66,000</td>
+      <td data-col="spent-pct">55%<span class="pctbar"><i style="width:55%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">6%<span class="pctbar"><i style="width:6%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">4%<span class="pctbar"><i style="width:4%;background:var(--loans)"></i></span></td>
+      
+    </tr><tr data-testid="sum-row">
+      <td>Aug 2026</td>
+      
+      <td data-col="income">₹1,68,000</td>
+      <td data-col="spent">₹97,600 <span class="sub">₹84,000 / ₹8,000</span></td>
+      <td data-col="interest">₹5,600</td>
+      <td data-col="invested">₹10,000</td>
+      <td data-col="principal">₹6,400</td>
+      <td data-col="cash">₹54,000</td>
+      <td data-col="spent-pct">58%<span class="pctbar"><i style="width:58%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">6%<span class="pctbar"><i style="width:6%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">4%<span class="pctbar"><i style="width:4%;background:var(--loans)"></i></span></td>
+      
+    </tr><tr data-testid="sum-row">
+      <td>Jul 2026</td>
+      
+      <td data-col="income">₹1,60,000</td>
+      <td data-col="spent">₹86,600 <span class="sub">₹72,000 / ₹9,000</span></td>
+      <td data-col="interest">₹5,600</td>
+      <td data-col="invested">₹10,000</td>
+      <td data-col="principal">₹6,400</td>
+      <td data-col="cash">₹57,000</td>
+      <td data-col="spent-pct">54%<span class="pctbar"><i style="width:54%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">6%<span class="pctbar"><i style="width:6%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">4%<span class="pctbar"><i style="width:4%;background:var(--loans)"></i></span></td>
+      
+    </tr><tr data-testid="sum-row">
+      <td>Jun 2026</td>
+      
+      <td data-col="income">₹0</td>
+      <td data-col="spent">₹0 <span class="sub">₹0 / ₹0</span></td>
+      <td data-col="interest">—</td>
+      <td data-col="invested">₹0</td>
+      <td data-col="principal">—</td>
+      <td data-col="cash">₹0</td>
+      <td data-col="spent-pct">0%<span class="pctbar"><i style="width:0%;background:var(--spending)"></i></span></td>
+      <td data-col="inv-pct">0%<span class="pctbar"><i style="width:0%;background:var(--invested)"></i></span></td>
+      <td data-col="prin-pct">0%<span class="pctbar"><i style="width:0%;background:var(--loans)"></i></span></td>
+      
+    </tr>
+    </tbody>
+    <tfoot><tr data-testid="sum-total">
+      <td>6 months</td>
+      <td data-col="income">₹8,16,000</td><td data-col="spent">₹4,63,600</td>
+      <td data-col="interest">₹27,600</td><td data-col="invested">₹50,000</td><td data-col="principal">₹32,400</td>
+      <td data-col="cash">₹2,80,000</td>
+      <td data-col="spent-pct">57%</td><td data-col="inv-pct">6%</td><td data-col="prin-pct">4%</td>
+    </tr></tfoot>
+  </table>
+</div>
+<p class="muted note2">Every month: income + withdrawals = spent (incl. loan interest) + invested + loan principal repaid + added to cash. Months without a check-in are marked and left out of the totals.</p>
+
+
+
+<script src="/demo/static/js/reports.js" defer></script>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+
+<header class="dhead"><h2>Change rate · Home loan</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form class="dbody" method="post" action="/demo/loans/a-a-loan/rate" hx-post="/demo/loans/a-a-loan/rate" hx-target="#drawer-body">
+  <label class="field"><span>New rate % (annual)</span><input name="rate" value="" inputmode="decimal" placeholder="e.g. 8.25"></label>
+  <label class="field"><span>Effective from</span><input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="date" value="2026-12-16"></label>
+  <p class="hint">Adds a row to the rate history. Old rows never change, and projections use the newest rate.</p>
+  <footer class="dfoot"><span class="spacer"></span><button type="button" class="secondary" data-close>Cancel</button><button type="submit">Add rate</button></footer>
+</form>

@@ -1,3 +1,9 @@
 .superpowers
 docs/
 local
+
+# Hugo source for /docs (docs/ above was ignored from the start, so the source lives in docs-site/)
+docs-site/public/
+docs-site/resources/
+.hugo_build.lock
+_site/

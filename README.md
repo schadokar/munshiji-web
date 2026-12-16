@@ -46,3 +46,18 @@ Amortization calculator with auto-generated loan snapshots — each month's bala
 
 ### Nest (Multi-Profile)
 A Nest groups multiple financial profiles — individual family members, households, or separate financial personas. Each profile has its own accounts, holdings, and snapshots. The **Nest Overview** provides a combined dashboard across all profiles, giving a unified view of total household net worth and finances. Switch between profiles from the sidebar.
+
+---
+
+## Site layout and local preview
+
+| Path | Source | Built by |
+|---|---|---|
+| `/` | `index.html`, `style.css`, `script.js`, `public/` | copied as is |
+| `/docs/` | `docs-site/` (Hugo + Hextra, a Hugo module) | `hugo` |
+| `/demo/` | `demo/` (static export from the munshiji repo, `make demo-export`) | copied as is |
+
+`.github/workflows/pages.yml` assembles all three into one Pages deploy on every push to `main`.
+
+Preview the docs: `hugo server --source docs-site` (needs Hugo and Go), then open http://localhost:1313/docs/.
+Update the theme: `cd docs-site && hugo mod get -u github.com/imfing/hextra`.
