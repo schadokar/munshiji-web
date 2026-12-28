@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Insights · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2finsights" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2finsights">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2finsights">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      
+      
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Insights</h1><p>Read-only · from your check-ins and commitments</p></div></div>
+      
+      
+<h2 class="inssec">Health</h2>
+<div class="insgrid" data-testid="insight-health">
+  <div class="card inscard" data-testid="insight-ratio" data-id="emergency">
+    <div class="lbl">Emergency cover<button type="button" class="info" aria-label="About Emergency cover" aria-expanded="false" aria-describedby="tip-ins-emergency"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-emergency" class="tip">How many months your emergency money lasts if income stops.
+Latest balance of the accounts you picked ÷ monthly essentials.
+Essentials: your commitments as a monthly amount (rent, bills, EMIs, subscriptions); SIPs left out.
+Target: at least 6 months, ideally 12. Pick the accounts under Assumptions.</span></div>
+    <div class="big">4.8 months</div>
+    <div class="st short">! Short of the 6-month minimum</div>
+    <div class="muted"></div>
+    <table class="instgt"><tr data-testid="insight-target"><td>6 mo</td><td title="₹4,33,000.02">₹4.3 L</td><td><span title="₹85,000.02">₹85,000</span> short</td></tr><tr data-testid="insight-target"><td>12 mo</td><td title="₹8,66,000.04">₹8.7 L</td><td><span title="₹5,18,000.04">₹5.2 L</span> short</td></tr></table>
+  </div><div class="card inscard" data-testid="insight-ratio" data-id="emi">
+    <div class="lbl">EMI ÷ income<button type="button" class="info" aria-label="About EMI ÷ income" aria-expanded="false" aria-describedby="tip-ins-emi"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-emi" class="tip">Share of income that goes to loan EMIs.
+EMIs of loans still outstanding ÷ average monthly income of the last 3 check-ins.
+Target: 30% or less.</span></div>
+    <div class="big">16.1%</div>
+    <div class="st ok">✓ OK · target ≤ 30%</div>
+    <div class="muted"><span title="₹44,000">₹44,000</span> EMI ÷ <span title="₹2,72,666.66">₹2.7 L</span> avg income</div>
+    
+  </div><div class="card inscard" data-testid="insight-ratio" data-id="savings">
+    <div class="lbl">Savings rate<button type="button" class="info" aria-label="About Savings rate" aria-expanded="false" aria-describedby="tip-ins-savings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-savings" class="tip">Share of income you keep.
+Saved ÷ income over the last 3 check-ins, counted the same way as the Dashboard savings rate.
+Target: 20% or more.</span></div>
+    <div class="big">41.4%</div>
+    <div class="st ok">✓ OK · target ≥ 20%</div>
+    <div class="muted">last 3 months</div>
+    
+  </div><div class="card inscard" data-testid="insight-ratio" data-id="debt">
+    <div class="lbl">Debt ÷ assets<button type="button" class="info" aria-label="About Debt ÷ assets" aria-expanded="false" aria-describedby="tip-ins-debt"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-debt" class="tip">How much of what you own is owed.
+Latest liabilities (loans, card dues) ÷ latest assets.
+Target: 40% or less.</span></div>
+    <div class="big">58.7%</div>
+    <div class="st short">! Above target · target ≤ 40%</div>
+    <div class="muted"><span title="₹18,20,000">₹18.2 L</span> ÷ <span title="₹31,00,000">₹31.0 L</span></div>
+    
+  </div>
+</div>
+
+<h2 class="inssec">Growth</h2>
+
+<div class="insgrid growth" data-testid="insight-growth">
+  <div class="card inscard wide" data-testid="insight-networth">
+    <div class="lbl">Net worth<button type="button" class="info" aria-label="About Net worth" aria-expanded="false" aria-describedby="tip-ins-networth"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-networth" class="tip">Assets − liabilities at the latest check-in.
+Change vs last month and vs the same month last year.</span></div>
+    <div class="big" title="₹12,80,000">₹12.8 L</div>
+    <div class="muted"><span class="up" title="₹1,65,000">▲ ₹1.7 L (14.8%)</span> this month</div>
+  </div>
+  <div class="card inscard" data-testid="insight-cagr"><div class="lbl">CAGR<button type="button" class="info" aria-label="About CAGR" aria-expanded="false" aria-describedby="tip-ins-cagr"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-cagr" class="tip">Compound annual growth rate of net worth, from the first check-in to the latest.
+Shown once you have 12 months of check-ins; shorter histories swing too much.</span></div><div class="big">—</div><div class="muted">needs 12 months of check-ins</div></div>
+  <div class="card inscard" data-testid="insight-gain"><div class="lbl">Avg monthly gain<button type="button" class="info" aria-label="About Avg monthly gain" aria-expanded="false" aria-describedby="tip-ins-gain"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-gain" class="tip">Average change in net worth per month over the last 12 months, or since the first check-in if shorter.</span></div><div class="big" title="₹1,64,200">₹1.6 L</div><div class="muted">since the first check-in</div></div>
+</div>
+
+<h2 class="inssec">If this pace holds<button type="button" class="info" aria-label="About If this pace holds" aria-expanded="false" aria-describedby="tip-ins-pace"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-pace" class="tip">Where net worth goes if the current pace holds.
+With 12&#43; months of check-ins it compounds at your CAGR; before that at the expected return plus your average monthly savings.
+An estimate, not a forecast.</span></h2>
+<div class="card inspace">
+  <div id="insight-chart" role="img" aria-label="Net worth projection"></div>
+  <script type="application/json" id="insight-projection">{"log":true,"history":[["2026-06",459000],["2026-07",620000],["2026-08",788000],["2026-09",939000],["2026-10",1115000],["2026-11",1280000]],"path":[["2026-11",1280000],["2026-12",1407145],["2027-01",1535497],["2027-02",1665067],["2027-03",1795867],["2027-04",1927907],["2027-05",2061201],["2027-06",2195759],["2027-07",2331594],["2027-08",2468718],["2027-09",2607144],["2027-10",2746882],["2027-11",2887947],["2027-12",3030350],["2028-01",3174104],["2028-02",3319223],["2028-03",3465718],["2028-04",3613604],["2028-05",3762892],["2028-06",3913598],["2028-07",4065733],["2028-08",4219312],["2028-09",4374348],["2028-10",4530855],["2028-11",4688848],["2028-12",4848339],["2029-01",5009344],["2029-02",5171877],["2029-03",5335952],["2029-04",5501583],["2029-05",5668787],["2029-06",5837577],["2029-07",6007968],["2029-08",6179977],["2029-09",6353617],["2029-10",6528905],["2029-11",6705857],["2029-12",6884487],["2030-01",7064813],["2030-02",7246849],["2030-03",7430613],["2030-04",7616121],["2030-05",7803388],["2030-06",7992433],["2030-07",8183272],["2030-08",8375921],["2030-09",8570399],["2030-10",8766721],["2030-11",8964907],["2030-12",9164973],["2031-01",9366938],["2031-02",9570818],["2031-03",9776634],["2031-04",9984402],["2031-05",10194142],["2031-06",10405873],["2031-07",10619612],["2031-08",10835379],["2031-09",11053194],["2031-10",11273075],["2031-11",11495043],["2031-12",11719117],["2032-01",11945317],["2032-02",12173664],["2032-03",12404177],["2032-04",12636878],["2032-05",12871787],["2032-06",13108925],["2032-07",13348312],["2032-08",13589972],["2032-09",13833924],["2032-10",14080191],["2032-11",14328795],["2032-12",14579758],["2033-01",14833103],["2033-02",15088851],["2033-03",15347026],["2033-04",15607651],["2033-05",15870749],["2033-06",16136343],["2033-07",16404457],["2033-08",16675116],["2033-09",16948342],["2033-10",17224162],["2033-11",17502598],["2033-12",17783677],["2034-01",18067422],["2034-02",18353860],["2034-03",18643016],["2034-04",18934916],["2034-05",19229586],["2034-06",19527051],["2034-07",19827339],["2034-08",20130477],["2034-09",20436491],["2034-10",20745408],["2034-11",21057257],["2034-12",21372065],["2035-01",21689860],["2035-02",22010671],["2035-03",22334526],["2035-04",22661453],["2035-05",22991483],["2035-06",23324645],["2035-07",23660967],["2035-08",24000481],["2035-09",24343217],["2035-10",24689205],["2035-11",25038476],["2035-12",25391060],["2036-01",25746991],["2036-02",26106299],["2036-03",26469016],["2036-04",26835175],["2036-05",27204809],["2036-06",27577949],["2036-07",27954631],["2036-08",28334887],["2036-09",28718750],["2036-10",29106257],["2036-11",29497440],["2036-12",29892335],["2037-01",30290977],["2037-02",30693402],["2037-03",31099645],["2037-04",31509744],["2037-05",31923733],["2037-06",32341651],["2037-07",32763534],["2037-08",33189420],["2037-09",33619348],["2037-10",34053355],["2037-11",34491480],["2037-12",34933763],["2038-01",35380242],["2038-02",35830958],["2038-03",36285950],["2038-04",36745260],["2038-05",37208928],["2038-06",37676996],["2038-07",38149505],["2038-08",38626498],["2038-09",39108017],["2038-10",39594105],["2038-11",40084805],["2038-12",40580161],["2039-01",41080218],["2039-02",41585020],["2039-03",42094612],["2039-04",42609039],["2039-05",43128347],["2039-06",43652583],["2039-07",44181793],["2039-08",44716025],["2039-09",45255326],["2039-10",45799745],["2039-11",46349329],["2039-12",46904128],["2040-01",47464192],["2040-02",48029570],["2040-03",48600312],["2040-04",49176471],["2040-05",49758096],["2040-06",50345240],["2040-07",50937956],["2040-08",51536295],["2040-09",52140313],["2040-10",52750061],["2040-11",53365596],["2040-12",53986971],["2041-01",54614242],["2041-02",55247465],["2041-03",55886697],["2041-04",56531994],["2041-05",57183415],["2041-06",57841016],["2041-07",58504858],["2041-08",59174998],["2041-09",59851498],["2041-10",60534416],["2041-11",61223815],["2041-12",61919755],["2042-01",62622298],["2042-02",63331508],["2042-03",64047448],["2042-04",64770181],["2042-05",65499772],["2042-06",66236286],["2042-07",66979788],["2042-08",67730345],["2042-09",68488025],["2042-10",69252893],["2042-11",70025020],["2042-12",70804473],["2043-01",71591321],["2043-02",72385637],["2043-03",73187489],["2043-04",73996950],["2043-05",74814092],["2043-06",75638987],["2043-07",76471710],["2043-08",77312334],["2043-09",78160935],["2043-10",79017588],["2043-11",79882369],["2043-12",80755357],["2044-01",81636627],["2044-02",82526260],["2044-03",83424335],["2044-04",84330931],["2044-05",85246130],["2044-06",86170013],["2044-07",87102662],["2044-08",88044161],["2044-09",88994594],["2044-10",89954046],["2044-11",90922601],["2044-12",91900347],["2045-01",92887370],["2045-02",93883759],["2045-03",94889603],["2045-04",95904990],["2045-05",96930013],["2045-06",97964762],["2045-07",99009329],["2045-08",100063808]],"markers":[{"label":"₹1 Cr","target":10000000,"month":"2031-05","months":54,"years":"4.5 yrs","reached":false},{"label":"₹2 Cr","target":20000000,"month":"2034-08","months":93,"years":"7.8 yrs","reached":false},{"label":"₹5 Cr","target":50000000,"month":"2040-06","months":163,"years":"13.6 yrs","reached":false},{"label":"₹10 Cr","target":100000000,"month":"2045-08","months":225,"years":"18.8 yrs","reached":false}]}</script>
+  <p class="muted">Solid: actual. Dashed: at 12% return &#43; ₹1.2 L saved a month, compounded monthly. Log scale, so each crore step stays readable.</p>
+  <p class="muted" data-testid="insight-basis">ETAs at 12% return &#43; ₹1.2 L saved a month</p>
+  <table class="etas" data-testid="insight-etas"><thead><tr><th>Target</th><th>Date</th><th>Years</th></tr></thead><tbody>
+    <tr data-testid="insight-eta"><td><b>₹1 Cr</b></td><td>May 2031</td><td class="muted">4.5 yrs</td></tr>
+    <tr data-testid="insight-eta"><td><b>₹2 Cr</b></td><td>Aug 2034</td><td class="muted">7.8 yrs</td></tr>
+    <tr data-testid="insight-eta"><td><b>₹5 Cr</b></td><td>Jun 2040</td><td class="muted">13.6 yrs</td></tr>
+    <tr data-testid="insight-eta"><td><b>₹10 Cr</b></td><td>Aug 2045</td><td class="muted">18.8 yrs</td></tr>
+  </tbody></table>
+</div>
+
+
+<h2 class="inssec">Future needs at 6% inflation<button type="button" class="info" aria-label="About Future needs" aria-expanded="false" aria-describedby="tip-ins-future"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-future" class="tip">Today&#39;s essentials and emergency targets grown at the inflation rate set under Assumptions.</span></h2>
+<div class="card inspace" data-testid="insight-future">
+  <table class="needs"><thead><tr><th></th><th>Essentials a month</th><th>6 mo</th><th>12 mo</th></tr></thead><tbody>
+  <tr data-testid="insight-need"><td>Today</td><td title="₹72,167">₹72,167</td><td title="₹4,33,002">₹4.3 L</td><td title="₹8,66,004">₹8.7 L</td></tr>
+  <tr data-testid="insight-need"><td>In 5 yrs</td><td title="₹96,575">₹96,575</td><td title="₹5,79,450">₹5.8 L</td><td title="₹11,58,900">₹11.6 L</td></tr>
+  <tr data-testid="insight-need"><td>In 10 yrs</td><td title="₹1,29,240">₹1.3 L</td><td title="₹7,75,440">₹7.8 L</td><td title="₹15,50,880">₹15.5 L</td></tr>
+  <tr data-testid="insight-need"><td>In 20 yrs</td><td title="₹2,31,448">₹2.3 L</td><td title="₹13,88,688">₹13.9 L</td><td title="₹27,77,376">₹27.8 L</td></tr>
+  </tbody></table>
+</div>
+
+<details class="card insform" id="assumptions" data-testid="insight-assumptions">
+  <summary><b>Assumptions</b><button type="button" class="info" aria-label="About Assumptions" aria-expanded="false" aria-describedby="tip-ins-assumptions"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-ins-assumptions" class="tip">The targets and rates this page measures you against, shared by the whole household.
+Emergency min and ideal months set the emergency fund goal.
+EMI, savings and debt limits set the targets on the ratio cards.
+Inflation grows Future needs.
+Expected return drives the projection and the crore dates.
+Emergency accounts pick which accounts count as your emergency fund.</span> <span class="muted">household · edit</span></summary>
+  
+  <form method="post" action="/demo/insights/assumptions">
+    <div class="twocol">
+      <label class="field"><span>Emergency min (months)</span><input name="min_months" inputmode="numeric" value="6"></label>
+      <label class="field"><span>Emergency ideal (months)</span><input name="ideal_months" inputmode="numeric" value="12"></label>
+      <label class="field"><span>EMI ÷ income max (%)</span><input name="emi_max" inputmode="decimal" value="30"></label>
+      <label class="field"><span>Savings rate min (%)</span><input name="savings_min" inputmode="decimal" value="20"></label>
+      <label class="field"><span>Debt ÷ assets max (%)</span><input name="debt_max" inputmode="decimal" value="40"></label>
+      <label class="field"><span>Inflation (% a year)</span><input name="inflation" inputmode="decimal" value="6"></label>
+      <label class="field"><span>Expected return (% a year)</span><input name="return" inputmode="decimal" value="12"></label>
+    </div>
+    <button type="submit" data-testid="insight-save">Save assumptions</button>
+  </form>
+  <form method="post" action="/demo/insights/emergency" class="insacct">
+    <div class="field"><span>Emergency accounts</span>
+      
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-asian">
+        <span><b>Asian Paints</b> <span class="muted">Arjun · <span title="₹27,000">₹27,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-sav">
+        <span><b>Axis Bank Everyday</b> <span class="muted">Arjun · <span title="₹1,19,000">₹1.2 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-elss">
+        <span><b>Axis ELSS Tax Saver</b> <span class="muted">Meera · <span title="₹86,000">₹86,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-idx">
+        <span><b>Axis Nasdaq 100 FoF</b> <span class="muted">Arjun · <span title="₹1,06,000">₹1.1 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-dgold">
+        <span><b>Digital gold</b> <span class="muted">Arjun · <span title="₹48,000">₹48,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-us">
+        <span><b>Franklin US Opportunities FoF</b> <span class="muted">Arjun · <span title="₹48,000">₹48,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-gold">
+        <span><b>Gold coins</b> <span class="muted">Meera · <span title="₹1,50,000">₹1.5 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-brk">
+        <span><b>Groww</b> <span class="muted">Arjun · <span title="₹3,000">₹3,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-hyb">
+        <span><b>HDFC Balanced Advantage</b> <span class="muted">Arjun · <span title="₹1,33,000">₹1.3 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-hdfc">
+        <span><b>HDFC Bank</b> <span class="muted">Meera · <span title="₹70,000">₹70,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-sav">
+        <span><b>HDFC Bank Salary</b> <span class="muted">Meera · <span title="₹4,35,000">₹4.4 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-liq" checked>
+        <span><b>HDFC Liquid</b> <span class="muted">Meera · <span title="₹52,000">₹52,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-mid">
+        <span><b>HDFC Mid Cap</b> <span class="muted">Meera · <span title="₹98,000">₹98,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-debt" checked>
+        <span><b>HDFC Short Term</b> <span class="muted">Arjun · <span title="₹96,000">₹96,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-sav3">
+        <span><b>ICICI Travel Savings</b> <span class="muted">Meera · <span title="₹45,000">₹45,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-sav3" checked>
+        <span><b>IDFC FIRST Rainy Day</b> <span class="muted">Arjun · <span title="₹75,000">₹75,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-itc">
+        <span><b>ITC</b> <span class="muted">Meera · <span title="₹24,000">₹24,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-infy">
+        <span><b>Infosys</b> <span class="muted">Meera · <span title="₹56,000">₹56,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-arb">
+        <span><b>Kotak Arbitrage</b> <span class="muted">Arjun · <span title="₹52,000">₹52,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-intl">
+        <span><b>Kotak Global Innovation FoF</b> <span class="muted">Meera · <span title="₹26,000">₹26,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-sav2">
+        <span><b>Kotak Salary</b> <span class="muted">Arjun · <span title="₹90,000">₹90,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-lt">
+        <span><b>Larsen &amp; Toubro</b> <span class="muted">Arjun · <span title="₹52,000">₹52,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-lent">
+        <span><b>Loan to Kabir</b> <span class="muted">Arjun · <span title="₹15,000">₹15,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-small">
+        <span><b>Nippon India Small Cap</b> <span class="muted">Arjun · <span title="₹70,000">₹70,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-ppf">
+        <span><b>PPF</b> <span class="muted">Meera · <span title="₹3,09,000">₹3.1 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-flexi">
+        <span><b>Parag Parikh Flexi Cap</b> <span class="muted">Meera · <span title="₹1,31,000">₹1.3 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-rel">
+        <span><b>Reliance Industries</b> <span class="muted">Arjun · <span title="₹60,000">₹60,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-sav2" checked>
+        <span><b>SBI Emergency Savings</b> <span class="muted">Meera · <span title="₹1,25,000">₹1.3 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-sbin">
+        <span><b>State Bank of India</b> <span class="muted">Arjun · <span title="₹34,000">₹34,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-tcs">
+        <span><b>TCS</b> <span class="muted">Meera · <span title="₹39,000">₹39,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-a-tata">
+        <span><b>Tata Steel</b> <span class="muted">Arjun · <span title="₹34,000">₹34,000</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-fd">
+        <span><b>Tax-saver FD</b> <span class="muted">Meera · <span title="₹2,08,000">₹2.1 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-idx">
+        <span><b>UTI Nifty 50 Index</b> <span class="muted">Meera · <span title="₹1,79,000">₹1.8 L</span></span></span></label>
+      <label class="pick" data-testid="insight-account"><input type="checkbox" name="account" value="a-m-brk">
+        <span><b>Zerodha Kite</b> <span class="muted">Meera · <span title="₹5,000">₹5,000</span></span></span></label>
+      
+    </div>
+    <button type="submit" data-testid="insight-save-emergency">Save emergency accounts</button>
+  </form>
+</details>
+<script src="/demo/static/js/insights.js" defer></script>
+
+    </main>
+  </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Form"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+
+</body>
+</html>

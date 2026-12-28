@@ -1,0 +1,7 @@
+{{- /* {{< clip "checkin-live" "Alt text" >}}: a muted looping clip from static/media/<name>.webm with <name>.png as poster. */ -}}
+<figure class="mj-shot">
+  <video controls muted loop playsinline preload="none" width="1280" height="800"
+         poster="{{ printf "media/%s.png" (.Get 0) | relURL }}" aria-label="{{ .Get 1 }}">
+    <source src="{{ printf "media/%s.webm" (.Get 0) | relURL }}" type="video/webm">
+  </video>
+</figure>

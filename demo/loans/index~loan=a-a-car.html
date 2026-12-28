@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Loans · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2floans" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2floans">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2floans">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      
+      
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Loans</h1></div><button type="button" id="new" data-testid="loan-new" hx-get="/demo/accounts/drawer/index~kind=home_loan_next=-loans.html" hx-target="#drawer-body">+ Loan</button></div>
+      
+      
+
+<p class="muted loanstotal" data-testid="loans-total">₹17,63,000 outstanding · ₹44,000 EMI a month</p>
+<div class="loans">
+  <label class="loansel field"><span>Loan</span><select data-nav><option value="/demo/loans/index~loan=a-a-car.html" selected>Car loan · ₹3.4 L left</option><option value="/demo/loans/index~loan=a-m-car.html">Car loan · ₹3.4 L left</option><option value="/demo/loans/index~loan=a-m-edu.html">Education loan · ₹3.1 L left</option><option value="/demo/loans/index~loan=a-a-loan.html">Home loan · ₹7.7 L left</option></select></label>
+  <div class="card llist" aria-label="Loans">
+    <a class="litem on" data-testid="loan-item" href="/demo/loans/index~loan=a-a-car.html">
+      <div class="t"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-car"/></svg>Car loan</div>
+      <div class="s">Arjun · ₹3.4 L left of ₹5.0 L</div>
+      <div class="bar"><i style="width:32%"></i></div>
+      <div class="s">32% of principal repaid</div></a><a class="litem" data-testid="loan-item" href="/demo/loans/index~loan=a-m-car.html">
+      <div class="t"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-car"/></svg>Car loan</div>
+      <div class="s">Meera · ₹3.4 L left of ₹6.0 L</div>
+      <div class="bar"><i style="width:43%"></i></div>
+      <div class="s">43% of principal repaid</div></a><a class="litem" data-testid="loan-item" href="/demo/loans/index~loan=a-m-edu.html">
+      <div class="t"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-graduation-cap"/></svg>Education loan</div>
+      <div class="s">Meera · ₹3.1 L left of ₹5.0 L</div>
+      <div class="bar"><i style="width:38%"></i></div>
+      <div class="s">38% of principal repaid</div></a><a class="litem" data-testid="loan-item" href="/demo/loans/index~loan=a-a-loan.html">
+      <div class="t"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-house"/></svg>Home loan</div>
+      <div class="s">Arjun · ₹7.7 L left of ₹12.0 L</div>
+      <div class="bar"><i style="width:36%"></i></div>
+      <div class="s">36% of principal repaid</div></a>
+  </div>
+  
+  <div class="ldetail">
+    <section class="card">
+      <div class="dh"><h2 data-testid="loan-title">Car loan</h2><span class="muted">Arjun</span><span class="spacer"></span>
+        <a class="btn btn-secondary" data-testid="edit-terms" href="/demo/accounts/" hx-get="/demo/accounts/a-a-car/edit/" hx-target="#drawer-body">Edit terms</a>
+        <button type="button" class="secondary" id="cr" hx-get="/demo/loans/a-a-car/rate/" hx-target="#drawer-body">Change rate</button></div>
+      <div class="stats">
+        <div class="stat" data-testid="stat-outstanding"><div class="k">Outstanding</div><div class="v">₹3,42,000</div><div class="n">after latest EMI, as per statement</div></div>
+        <div class="stat" data-testid="stat-sanctioned"><div class="k">Sanctioned</div><div class="v">₹5,00,000</div><div class="n">principal at the start</div></div>
+        <div class="stat" data-testid="stat-rate"><div class="k">Rate · EMI</div><div class="v">9.50% · ₹11,000</div><div class="n">EMI as per bank</div></div>
+        
+        <div class="stat" data-testid="stat-payoff"><div class="k">Projected payoff</div><div class="v">Nov 2029</div><div class="n">36 EMIs left at current rate</div></div>
+        <div class="stat" data-testid="stat-interest-left"><div class="k">Interest left</div><div class="v">₹52,145</div><div class="n">if nothing changes</div></div>
+        
+        
+        <div class="stat" data-testid="stat-gap"><div class="k">Schedule variance</div>
+          <div class="v good">▼ ₹22,350</div>
+          <div class="n">ahead of schedule</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h3>EMIs by check-in</h3><span class="muted">interest = EMI paid − drop in outstanding</span></div>
+      <table class="emit"><tr><th>Check-in</th><th>Paid</th><th>Interest</th><th>Principal</th><th>Outstanding</th><th>Rate</th></tr>
+        <tr data-testid="emi-row">
+          <td data-col="date">30 Nov 2026</td>
+          <td data-col="paid" data-label="EMI">₹11,000</td>
+          <td data-col="interest" data-label="Interest">₹3,000<span class="isplit" title="interest vs principal"><i style="width:27%;background:var(--loans)"></i><i style="width:73%;background:var(--income)"></i></span></td><td data-col="principal" data-label="Principal">₹8,000</td>
+          <td data-col="out" data-label="Outstanding">₹3,42,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr><tr data-testid="emi-row">
+          <td data-col="date">31 Oct 2026</td>
+          <td data-col="paid" data-label="EMI">₹11,000</td>
+          <td data-col="interest" data-label="Interest">₹4,000<span class="isplit" title="interest vs principal"><i style="width:36%;background:var(--loans)"></i><i style="width:64%;background:var(--income)"></i></span></td><td data-col="principal" data-label="Principal">₹7,000</td>
+          <td data-col="out" data-label="Outstanding">₹3,50,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr><tr data-testid="emi-row">
+          <td data-col="date">30 Sep 2026</td>
+          <td data-col="paid" data-label="EMI">₹11,000</td>
+          <td data-col="interest" data-label="Interest">₹3,000<span class="isplit" title="interest vs principal"><i style="width:27%;background:var(--loans)"></i><i style="width:73%;background:var(--income)"></i></span></td><td data-col="principal" data-label="Principal">₹8,000</td>
+          <td data-col="out" data-label="Outstanding">₹3,57,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr><tr data-testid="emi-row">
+          <td data-col="date">31 Aug 2026</td>
+          <td data-col="paid" data-label="EMI">₹11,000</td>
+          <td data-col="interest" data-label="Interest">₹3,000<span class="isplit" title="interest vs principal"><i style="width:27%;background:var(--loans)"></i><i style="width:73%;background:var(--income)"></i></span></td><td data-col="principal" data-label="Principal">₹8,000</td>
+          <td data-col="out" data-label="Outstanding">₹3,65,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr><tr data-testid="emi-row">
+          <td data-col="date">31 Jul 2026</td>
+          <td data-col="paid" data-label="EMI">₹11,000</td>
+          <td data-col="interest" data-label="Interest">₹4,000<span class="isplit" title="interest vs principal"><i style="width:36%;background:var(--loans)"></i><i style="width:64%;background:var(--income)"></i></span></td><td data-col="principal" data-label="Principal">₹7,000</td>
+          <td data-col="out" data-label="Outstanding">₹3,73,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr><tr data-testid="emi-row">
+          <td data-col="date">30 Jun 2026<span class="note">baseline</span></td>
+          <td data-col="paid" data-label="EMI">₹0</td>
+          <td class="muted" data-col="interest" data-label="Interest">—</td><td class="muted" data-col="principal" data-label="Principal">—</td>
+          
+          <td data-col="out" data-label="Outstanding">₹3,80,000</td><td data-col="rate" data-label="Rate">9.50%</td></tr>
+      </table>
+    </section>
+
+    <div class="two">
+      <section class="card"><div class="card-h"><h3>Rate history</h3></div>
+        <div class="rate" data-testid="rate-row"><span>9.50%</span> <span class="muted">from Jun 2025 · current</span></div></section>
+      <section class="card terms" data-testid="terms"><div class="card-h"><h3>Terms</h3></div>
+        <div><span class="muted">Principal</span> <span>₹5,00,000</span></div>
+        <div><span class="muted">Tenure</span> <span>60 months</span></div>
+        <div><span class="muted">Start</span> <span>Jun 2025</span></div>
+        <div><span class="muted">EMI</span> <span>₹11,000</span></div>
+        
+        
+        </section>
+    </div>
+  </div>
+  
+</div>
+
+
+    </main>
+  </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Loan"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+
+</body>
+</html>

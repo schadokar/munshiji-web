@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Snapshot · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2faccounts" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2faccounts">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2faccounts">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      
+      
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Snapshot</h1></div><div class="actions"><a class="btn" data-testid="snapshot-btn" href="/demo/checkins/new/">Take snapshot</a> <button type="button" id="add" class="secondary" hx-get="/demo/accounts/drawer/" hx-target="#drawer-body">+ Add account</button></div></div>
+      
+      
+<span class="seg tabs"><a data-testid="tab-balances" class="on" href="/demo/accounts/">Balances</a><a data-testid="tab-history" class="" href="/demo/accounts/index~tab=history.html">History</a></span>
+
+
+<div class="card nwline" data-testid="nw-line">
+  <div><div class="lbl">Net worth</div><div class="big" data-testid="nw-value">₹12,80,000</div></div>
+  <div><div class="lbl">Assets</div><b data-testid="nw-assets">₹31,00,000</b></div>
+  <div><div class="lbl">Liabilities</div><b data-testid="nw-liabilities">₹18,20,000</b></div>
+  <div class="muted asof" data-testid="as-of">values from each profile's latest check-in<br>Meera 30 Nov · Arjun 30 Nov</div>
+</div>
+
+
+<section class="card sheet" data-testid="sheet">
+  <h2><span class="sheet-title">Assets</span><span class="sheet-total">₹31,00,000</span></h2>
+  <div class="arow h"><span>Account</span><span>Kind</span><span>Owner</span><span>Tag</span><span class="r">Invested</span><span class="r">Current</span><span class="r">Gain</span><span class="r">Change vs Oct</span></div>
+  
+  <div class="arow grp"><span class="gt"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Cash &amp; bank</b><button type="button" class="link" data-testid="grp-new" hx-get="/demo/accounts/drawer/index~kind=savings.html" hx-target="#drawer-body">+ New</button></span><span></span><span></span><span></span><span class="r muted" data-testid="grp-basis"></span><span class="r muted" data-testid="grp-total">₹8,89,000</span><span class="r muted" data-testid="grp-metric"></span><span class="r"></span></div>
+  <div class="arow" data-testid="acct-row" data-id="a-a-sav" hx-get="/demo/accounts/a-a-sav/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AX</span><b>Axis Bank Everyday</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹1,19,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="good">▲ ₹3,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-sav" hx-get="/demo/accounts/a-m-sav/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Bank Salary</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Meera</span>
+  <span class="tg"><i>Salary</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹4,35,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="good">▲ ₹46,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-sav3" hx-get="/demo/accounts/a-m-sav3/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">IC</span><b>ICICI Travel Savings</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Meera</span>
+  <span class="tg"><i>Travel</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹45,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="bad">▼ ₹5,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-a-sav3" hx-get="/demo/accounts/a-a-sav3/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">ID</span><b>IDFC FIRST Rainy Day</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Emergency</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹75,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="good">▲ ₹5,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-a-sav2" hx-get="/demo/accounts/a-a-sav2/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">KO</span><b>Kotak Salary</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Salary</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹90,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="good">▲ ₹5,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-sav2" hx-get="/demo/accounts/a-m-sav2/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">SB</span><b>SBI Emergency Savings</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><span class="owner">Meera</span>
+  <span class="tg"><i>Emergency</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹1,25,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="good">▲ ₹5,000</span></span>
+</div>
+  
+  <div class="arow grp"><span class="gt"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-sprout"/></svg>Investments</b><button type="button" class="link" data-testid="grp-new" hx-get="/demo/accounts/drawer/index~kind=fixed_deposit.html" hx-target="#drawer-body">+ New</button></span><span></span><span></span><span></span><span class="r muted" data-testid="grp-basis">₹18,95,000</span><span class="r muted" data-testid="grp-total">₹21,96,000</span><span class="r muted" data-testid="grp-metric">&#43;₹2,93,000 (15%)</span><span class="r"></span></div>
+  <details class="brk" data-testid="brk">
+<summary class="arow sum" data-testid="brk-sum">
+  <span class="nm"><span class="mk" aria-hidden="true"></span><span class="av">GR</span><b>Groww</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-line"/></svg>Brokerage account <small class="muted">11 holdings</small></span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹6,30,000</span>
+  <span class="r val">₹7,15,000</span>
+  <span class="r metric"><span class="good">&#43;₹82,000 (13%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹29,000</span></span>
+</summary>
+<div class="arow child" data-testid="acct-row" data-id="a-a-brk" hx-get="/demo/accounts/a-a-brk/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av"></span><b>Unused funds</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-wallet"/></svg>Cash in hand</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹3,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="muted">—</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-asian" hx-get="/demo/accounts/a-a-asian/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AS</span><b>Asian Paints</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹25,000</span>
+  <span class="r val">₹27,000</span>
+  <span class="r metric"><span class="good">&#43;₹2,000 (8%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-idx" hx-get="/demo/accounts/a-a-idx/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AX</span><b>Axis Nasdaq 100 FoF</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹95,000</span>
+  <span class="r val">₹1,06,000</span>
+  <span class="r metric"><span class="good">&#43;₹11,000 (12%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹7,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-us" hx-get="/demo/accounts/a-a-us/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">FR</span><b>Franklin US Opportunities FoF</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹40,000</span>
+  <span class="r val">₹48,000</span>
+  <span class="r metric"><span class="good">&#43;₹8,000 (20%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-hyb" hx-get="/demo/accounts/a-a-hyb/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Balanced Advantage</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Retirement</i></span>
+  <span class="r basis">₹1,20,000</span>
+  <span class="r val">₹1,33,000</span>
+  <span class="r metric"><span class="good">&#43;₹13,000 (11%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹6,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-debt" hx-get="/demo/accounts/a-a-debt/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Short Term</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Savings</i></span>
+  <span class="r basis">₹90,000</span>
+  <span class="r val">₹96,000</span>
+  <span class="r metric"><span class="good">&#43;₹6,000 (7%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹3,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-arb" hx-get="/demo/accounts/a-a-arb/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">KO</span><b>Kotak Arbitrage</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Savings</i></span>
+  <span class="r basis">₹50,000</span>
+  <span class="r val">₹52,000</span>
+  <span class="r metric"><span class="good">&#43;₹2,000 (4%)</span></span>
+  <span class="r chg"><span class="muted">—</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-lt" hx-get="/demo/accounts/a-a-lt/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">LA</span><b>Larsen &amp; Toubro</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹42,000</span>
+  <span class="r val">₹52,000</span>
+  <span class="r metric"><span class="good">&#43;₹10,000 (24%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-small" hx-get="/demo/accounts/a-a-small/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">NI</span><b>Nippon India Small Cap</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹60,000</span>
+  <span class="r val">₹70,000</span>
+  <span class="r metric"><span class="good">&#43;₹10,000 (17%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹4,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-rel" hx-get="/demo/accounts/a-a-rel/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">RE</span><b>Reliance Industries</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹50,000</span>
+  <span class="r val">₹60,000</span>
+  <span class="r metric"><span class="good">&#43;₹10,000 (20%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-sbin" hx-get="/demo/accounts/a-a-sbin/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">ST</span><b>State Bank of India</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹28,000</span>
+  <span class="r val">₹34,000</span>
+  <span class="r metric"><span class="good">&#43;₹6,000 (21%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-a-tata" hx-get="/demo/accounts/a-a-tata/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">TA</span><b>Tata Steel</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹30,000</span>
+  <span class="r val">₹34,000</span>
+  <span class="r metric"><span class="good">&#43;₹4,000 (13%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div></details>
+<details class="brk" data-testid="brk">
+<summary class="arow sum" data-testid="brk-sum">
+  <span class="nm"><span class="mk" aria-hidden="true"></span><span class="av">ZE</span><b>Zerodha Kite</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-line"/></svg>Brokerage account <small class="muted">10 holdings</small></span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹6,55,000</span>
+  <span class="r val">₹7,66,000</span>
+  <span class="r metric"><span class="good">&#43;₹1,06,000 (16%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹42,000</span></span>
+</summary>
+<div class="arow child" data-testid="acct-row" data-id="a-m-brk" hx-get="/demo/accounts/a-m-brk/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av"></span><b>Unused funds</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-wallet"/></svg>Cash in hand</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹5,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="muted">—</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-elss" hx-get="/demo/accounts/a-m-elss/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AX</span><b>Axis ELSS Tax Saver</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Tax saving</i></span>
+  <span class="r basis">₹75,000</span>
+  <span class="r val">₹86,000</span>
+  <span class="r metric"><span class="good">&#43;₹11,000 (15%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹4,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-hdfc" hx-get="/demo/accounts/a-m-hdfc/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Bank</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹60,000</span>
+  <span class="r val">₹70,000</span>
+  <span class="r metric"><span class="good">&#43;₹10,000 (17%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-liq" hx-get="/demo/accounts/a-m-liq/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Liquid</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Emergency</i></span>
+  <span class="r basis">₹50,000</span>
+  <span class="r val">₹52,000</span>
+  <span class="r metric"><span class="good">&#43;₹2,000 (4%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-mid" hx-get="/demo/accounts/a-m-mid/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Mid Cap</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹75,000</span>
+  <span class="r val">₹98,000</span>
+  <span class="r metric"><span class="good">&#43;₹23,000 (31%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹7,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-itc" hx-get="/demo/accounts/a-m-itc/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">IT</span><b>ITC</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹20,000</span>
+  <span class="r val">₹24,000</span>
+  <span class="r metric"><span class="good">&#43;₹4,000 (20%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-infy" hx-get="/demo/accounts/a-m-infy/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">IN</span><b>Infosys</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹45,000</span>
+  <span class="r val">₹56,000</span>
+  <span class="r metric"><span class="good">&#43;₹11,000 (24%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-intl" hx-get="/demo/accounts/a-m-intl/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">KO</span><b>Kotak Global Innovation FoF</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹20,000</span>
+  <span class="r val">₹26,000</span>
+  <span class="r metric"><span class="good">&#43;₹6,000 (30%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-flexi" hx-get="/demo/accounts/a-m-flexi/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">PA</span><b>Parag Parikh Flexi Cap</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹1,15,000</span>
+  <span class="r val">₹1,31,000</span>
+  <span class="r metric"><span class="good">&#43;₹16,000 (14%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹8,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-tcs" hx-get="/demo/accounts/a-m-tcs/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">TC</span><b>TCS</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹35,000</span>
+  <span class="r val">₹39,000</span>
+  <span class="r metric"><span class="good">&#43;₹4,000 (11%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow child" data-testid="acct-row" data-id="a-m-idx" hx-get="/demo/accounts/a-m-idx/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">UT</span><b>UTI Nifty 50 Index</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹1,60,000</span>
+  <span class="r val">₹1,79,000</span>
+  <span class="r metric"><span class="good">&#43;₹19,000 (12%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹13,000</span></span>
+</div></details>
+<div class="arow" data-testid="acct-row" data-id="a-a-dgold" hx-get="/demo/accounts/a-a-dgold/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">DI</span><b>Digital gold</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-coins"/></svg>Digital gold</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹40,000</span>
+  <span class="r val">₹48,000</span>
+  <span class="r metric"><span class="good">&#43;₹8,000 (20%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹1,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-gold" hx-get="/demo/accounts/a-m-gold/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">GO</span><b>Gold coins</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-coins"/></svg>Physical gold</span><span class="owner">Meera</span>
+  <span class="tg"><i>Investment</i></span>
+  <span class="r basis">₹1,20,000</span>
+  <span class="r val">₹1,50,000</span>
+  <span class="r metric"><span class="good">&#43;₹30,000 (25%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-ppf" hx-get="/demo/accounts/a-m-ppf/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">PP</span><b>PPF</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-shield"/></svg>PPF</span><span class="owner">Meera</span>
+  <span class="tg"><i>Retirement</i></span>
+  <span class="r basis">₹2,50,000</span>
+  <span class="r val">₹3,09,000</span>
+  <span class="r metric"><span class="good">&#43;₹59,000 (24%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-fd" hx-get="/demo/accounts/a-m-fd/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">TA</span><b>Tax-saver FD</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-vault"/></svg>Fixed deposit</span><span class="owner">Meera</span>
+  <span class="tg"><i>Tax saving</i></span>
+  <span class="r basis">₹2,00,000</span>
+  <span class="r val">₹2,08,000</span>
+  <span class="r metric"><span class="good">&#43;₹8,000 (4%)</span></span>
+  <span class="r chg"><span class="good">▲ ₹2,000</span></span>
+</div>
+  
+  <div class="arow grp"><span class="gt"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-hand-coins"/></svg>Money lent</b><button type="button" class="link" data-testid="grp-new" hx-get="/demo/accounts/drawer/index~kind=money_lent.html" hx-target="#drawer-body">+ New</button></span><span></span><span></span><span></span><span class="r muted" data-testid="grp-basis"></span><span class="r muted" data-testid="grp-total">₹15,000</span><span class="r muted" data-testid="grp-metric"></span><span class="r"></span></div>
+  <div class="arow" data-testid="acct-row" data-id="a-a-lent" hx-get="/demo/accounts/a-a-lent/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">LO</span><b>Loan to Kabir</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-hand-coins"/></svg>Money lent</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Lent</i></span>
+  <span class="r basis"></span>
+  <span class="r val">₹15,000</span>
+  <span class="r metric"><span class="muted">—</span></span>
+  <span class="r chg"><span class="muted">—</span></span>
+</div>
+  
+</section>
+
+<section class="card sheet" data-testid="sheet">
+  <h2><span class="sheet-title">Liabilities</span><span class="sheet-total">₹18,20,000</span></h2>
+  <div class="arow h"><span>Account</span><span>Kind</span><span>Owner</span><span>Tag</span><span class="r">Sanctioned / Limit</span><span class="r">Outstanding</span><span class="r">Repaid / used</span><span class="r">Change vs Oct</span></div>
+  
+  <div class="arow grp"><span class="gt"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit cards</b><button type="button" class="link" data-testid="grp-new" hx-get="/demo/accounts/drawer/index~kind=credit_card.html" hx-target="#drawer-body">+ New</button></span><span></span><span></span><span></span><span class="r muted" data-testid="grp-basis">₹9,75,000</span><span class="r muted" data-testid="grp-total">₹57,000</span><span class="r muted" data-testid="grp-metric">6% used</span><span class="r"></span></div>
+  <div class="arow" data-testid="acct-row" data-id="a-a-card2" hx-get="/demo/accounts/a-a-card2/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AM</span><b>Amazon Pay ICICI</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹1,50,000</span>
+  <span class="r val">₹9,000</span>
+  <span class="r metric"><span class="good">6% used</span></span>
+  <span class="r chg"><span class="good">▼ ₹1,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-card3" hx-get="/demo/accounts/a-m-card3/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">AX</span><b>Axis Atlas</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Meera</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹3,00,000</span>
+  <span class="r val">₹8,000</span>
+  <span class="r metric"><span class="good">3% used</span></span>
+  <span class="r chg"><span class="bad">▲ ₹3,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-card" hx-get="/demo/accounts/a-m-card/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HD</span><b>HDFC Regalia Gold</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Meera</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹2,00,000</span>
+  <span class="r val">₹24,000</span>
+  <span class="r metric"><span class="good">12% used</span></span>
+  <span class="r chg"><span class="good">▼ ₹3,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-a-card3" hx-get="/demo/accounts/a-a-card3/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">ID</span><b>IDFC FIRST Millennia</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹75,000</span>
+  <span class="r val">₹1,000</span>
+  <span class="r metric"><span class="good">1% used</span></span>
+  <span class="r chg"><span class="bad">▲ ₹1,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-a-card" hx-get="/demo/accounts/a-a-card/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">IN</span><b>IndianOil HDFC</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹1,00,000</span>
+  <span class="r val">₹5,000</span>
+  <span class="r metric"><span class="good">5% used</span></span>
+  <span class="r chg"><span class="muted">—</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-card2" hx-get="/demo/accounts/a-m-card2/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">SB</span><b>SBI Cashback</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><span class="owner">Meera</span>
+  <span class="tg"><i>Expenses</i></span>
+  <span class="r basis">₹1,50,000</span>
+  <span class="r val">₹10,000</span>
+  <span class="r metric"><span class="good">7% used</span></span>
+  <span class="r chg"><span class="bad">▲ ₹2,000</span></span>
+</div>
+  
+  <div class="arow grp"><span class="gt"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</b><button type="button" class="link" data-testid="grp-new" hx-get="/demo/accounts/drawer/index~kind=home_loan.html" hx-target="#drawer-body">+ New</button></span><span></span><span></span><span></span><span class="r muted" data-testid="grp-basis">₹28,00,000</span><span class="r muted" data-testid="grp-total">₹17,63,000</span><span class="r muted" data-testid="grp-metric">37% repaid</span><span class="r"></span></div>
+  <div class="arow" data-testid="acct-row" data-id="a-a-car" hx-get="/demo/accounts/a-a-car/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">CA</span><b>Car loan</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-car"/></svg>Car loan</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Bills</i></span>
+  <span class="r basis">₹5,00,000</span>
+  <span class="r val">₹3,42,000</span>
+  <span class="r metric"><span class="good">32% repaid</span></span>
+  <span class="r chg"><span class="good">▼ ₹8,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-car" hx-get="/demo/accounts/a-m-car/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">CA</span><b>Car loan</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-car"/></svg>Car loan</span><span class="owner">Meera</span>
+  <span class="tg"><i>Bills</i></span>
+  <span class="r basis">₹6,00,000</span>
+  <span class="r val">₹3,41,000</span>
+  <span class="r metric"><span class="good">43% repaid</span></span>
+  <span class="r chg"><span class="good">▼ ₹10,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-m-edu" hx-get="/demo/accounts/a-m-edu/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">ED</span><b>Education loan</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-graduation-cap"/></svg>Education loan</span><span class="owner">Meera</span>
+  <span class="tg"><i>Education</i></span>
+  <span class="r basis">₹5,00,000</span>
+  <span class="r val">₹3,12,000</span>
+  <span class="r metric"><span class="good">38% repaid</span></span>
+  <span class="r chg"><span class="good">▼ ₹6,000</span></span>
+</div><div class="arow" data-testid="acct-row" data-id="a-a-loan" hx-get="/demo/accounts/a-a-loan/edit/" hx-target="#drawer-body" tabindex="0" role="button">
+  <span class="nm"><span class="av">HO</span><b>Home loan</b></span>
+  <span class="kind"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-house"/></svg>Home loan</span><span class="owner">Arjun</span>
+  <span class="tg"><i>Home</i></span>
+  <span class="r basis">₹12,00,000</span>
+  <span class="r val">₹7,68,000</span>
+  <span class="r metric"><span class="good">36% repaid</span></span>
+  <span class="r chg"><span class="good">▼ ₹6,000</span></span>
+</div>
+  
+</section>
+
+
+<div class="acctfoot">
+  <a data-testid="show-archived" href="/demo/accounts/">Hide archived (0)</a>
+  
+  <span class="muted">Click a row to edit or archive</span>
+</div>
+
+<section class="card sheet" data-testid="archived"><h2><span>Archived</span></h2>
+  
+</section>
+
+
+
+
+    </main>
+  </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Account"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+
+</body>
+</html>

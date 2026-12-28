@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Reports · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2freports" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2freports">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2freports">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      
+      
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Reports</h1></div></div>
+      
+      
+<div class="pagehead">
+  <span class="tabs"><a class="tab on" href="/demo/reports/index~tab=summary.html">Monthly summary</a><a class="tab" href="/demo/reports/index~tab=timeline.html">Account timeline</a></span>
+  <span class="spacer"></span>
+  
+  <form method="get" action="/demo/reports" class="range"><input type="hidden" name="tab" value="summary">
+    <label>From <input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="from" value="2025-12"></label>
+    <label>To <input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="to" value="2026-11"></label><button type="submit" class="applybtn">Apply</button></form>
+  <span class="seg"><a data-testid="preset-3m" href="/demo/reports/index~tab=summary_from=2026-09_to=2026-11.html">3M</a><a data-testid="preset-6m" href="/demo/reports/index~tab=summary_from=2026-06_to=2026-11.html">6M</a><a class="on" data-testid="preset-1y" href="/demo/reports/index~tab=summary_from=2025-12_to=2026-11.html">1Y</a><a data-testid="preset-fy" href="/demo/reports/index~tab=summary_from=2026-04_to=2026-11.html">FY</a></span>
+  
+</div>
+
+
+
+<div class="card panel">
+  <div class="legend"><span><i class="sq" style="background:#34d399"></i>Money in</span><span><i class="sq" style="background:#fb7185"></i>Money out</span><span><i class="sq" style="background:#818cf8"></i>Invested</span><span><i class="sq" style="background:#2dd4bf"></i>Cash left</span></div>
+  <div id="bars" role="img" aria-label="Money in, money out, invested and cash left per month"></div>
+  <script type="application/json" id="bars-data">{"labels":["Jul","Aug","Sep","Oct","Nov"],"series":[{"name":"Money in","colour":"#34d399","data":[27000000,27800000,28500000,27800000,27000000]},{"name":"Money out","colour":"#fb7185","data":[15000000,16600000,15400000,16000000,17400000]},{"name":"Invested","colour":"#818cf8","data":[3700000,3700000,3700000,3700000,3700000]},{"name":"Cash left","colour":"#2dd4bf","data":[8300000,7500000,9400000,8100000,5900000]}],"min":0,"max":30000000,"interval":10000000}</script>
+</div>
+
+<div class="card panel" data-testid="asset-mix">
+  <h3 class="cardtitle">Asset mix<button type="button" class="info" aria-label="About Asset mix" aria-expanded="false" aria-describedby="tip-rep-mix"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-rep-mix" class="tip">Uses today&#39;s class for every month.</span></h3>
+  <div class="legend"><span><i class="sq" style="background:#4f46e5"></i>Equity</span><span><i class="sq" style="background:#38bdf8"></i>International equity</span><span><i class="sq" style="background:#a78bfa"></i>Debt</span><span><i class="sq" style="background:#fbbf24"></i>Gold</span><span><i class="sq" style="background:#2dd4bf"></i>Cash</span><span><i class="sq" style="background:#a1a1aa"></i>Unclassified</span></div>
+  <div id="mixbars" role="img" aria-label="Asset mix per month, by class"></div>
+  <script type="application/json" id="mixbars-data">{"labels":["Dec 25","Jan 26","Feb 26","Mar 26","Apr 26","May 26","Jun 26","Jul 26","Aug 26","Sep 26","Oct 26","Nov 26"],"series":[{"name":"Equity","colour":"#4f46e5","data":[0,0,0,0,0,0,65400000,68100000,70200000,70800000,74500000,78100000]},{"name":"International equity","colour":"#38bdf8","data":[0,0,0,0,0,0,13600000,14600000,15200000,15800000,16900000,18000000]},{"name":"Debt","colour":"#a78bfa","data":[0,0,0,0,0,0,67400000,68300000,69200000,70000000,70800000,71700000]},{"name":"Gold","colour":"#fbbf24","data":[0,0,0,0,0,0,18200000,18500000,18700000,19100000,19500000,19800000]},{"name":"Cash","colour":"#2dd4bf","data":[0,0,0,0,0,0,50500000,58800000,66300000,75700000,83800000,89700000]},{"name":"Unclassified","colour":"#a1a1aa","data":[0,0,0,0,0,0,22800000,24400000,26000000,27700000,29300000,31200000]}]}</script>
+</div>
+
+<div class="card tablecard">
+  <table class="rtable">
+    <thead data-testid="sum-head"><tr><th>Month</th><th>Money in<button type="button" class="info" aria-label="About Money in" aria-expanded="false" aria-describedby="tip-rep-in"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-rep-in" class="tip">Money in = income &#43; withdrawals &#43; money lent repaid</span></th><th>Money out<button type="button" class="info" aria-label="About Money out" aria-expanded="false" aria-describedby="tip-rep-out"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-rep-out" class="tip">Money out = Money in − Invested − Cash left
+EMI = loan EMIs paid; Other = the rest (card bills paid, other spends, money lent)</span><span class="sub">EMI / Other</span></th><th>Invested<button type="button" class="info" aria-label="About Invested" aria-expanded="false" aria-describedby="tip-rep-invested"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-rep-invested" class="tip">Invested = money put into investments (SIPs, deposits). Loan EMIs are in Money out.</span></th><th>Cash left<button type="button" class="info" aria-label="About Cash left" aria-expanded="false" aria-describedby="tip-rep-cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-rep-cash" class="tip">Cash left = cash now − cash at the last check-in
+cash = bank &#43; cash in hand &#43; wallets; credit cards and money lent are not cash</span></th></tr></thead>
+    <tbody>
+    <tr class="mo" data-testid="sum-row">
+      <td>Nov 2026</td>
+      
+      <td data-col="money-in" data-label="Money in">₹2,70,000</td>
+      <td data-col="money-out" data-label="Money out">₹1,74,000 · 64%<span class="sub">EMI ₹44,000 / Other ₹1,30,000</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 14%</td>
+      <td data-col="cash" data-label="Cash left">₹59,000 · 22%<span class="sub">₹57,000 owed on card</span></td>
+
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Oct 2026</td>
+      
+      <td data-col="money-in" data-label="Money in">₹2,78,000</td>
+      <td data-col="money-out" data-label="Money out">₹1,60,000 · 58%<span class="sub">EMI ₹44,000 / Other ₹1,16,000</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 13%</td>
+      <td data-col="cash" data-label="Cash left">₹81,000 · 29%<span class="sub">₹55,000 owed on card</span></td>
+
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Sep 2026</td>
+      
+      <td data-col="money-in" data-label="Money in">₹2,85,000<span class="sub">+ ₹10,000 withdrawn</span></td>
+      <td data-col="money-out" data-label="Money out">₹1,54,000 · 54%<span class="sub">EMI ₹44,000 / Other ₹1,10,000</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 13%</td>
+      <td data-col="cash" data-label="Cash left">₹94,000 · 33%<span class="sub">₹45,000 owed on card</span></td>
+
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Aug 2026</td>
+      
+      <td data-col="money-in" data-label="Money in">₹2,78,000</td>
+      <td data-col="money-out" data-label="Money out">₹1,66,000 · 60%<span class="sub">EMI ₹44,000 / Other ₹1,22,000</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 13%</td>
+      <td data-col="cash" data-label="Cash left">₹75,000 · 27%<span class="sub">₹36,000 owed on card</span></td>
+
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Jul 2026</td>
+      
+      <td data-col="money-in" data-label="Money in">₹2,70,000</td>
+      <td data-col="money-out" data-label="Money out">₹1,50,000 · 56%<span class="sub">EMI ₹44,000 / Other ₹1,06,000</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 14%</td>
+      <td data-col="cash" data-label="Cash left">₹83,000 · 31%<span class="sub">₹45,000 owed on card</span></td>
+
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Jun 2026<span class="missing">baseline</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>May 2026<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Apr 2026<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Mar 2026<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Feb 2026<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Jan 2026<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr><tr class="mo" data-testid="sum-row">
+      <td>Dec 2025<span class="missing">no check-in: Meera, Arjun</span></td>
+      
+      <td data-col="money-in" data-label="Money in">—</td><td data-col="money-out" data-label="Money out">—</td><td data-col="invested" data-label="Invested">—</td><td data-col="cash" data-label="Cash left">—</td>
+      
+    </tr>
+    </tbody>
+    <tfoot><tr class="mo" data-testid="sum-total">
+      <td>5 months</td>
+      <td data-col="money-in" data-label="Money in">₹13,81,000<span class="sub">+ ₹10,000 withdrawn</span></td>
+      <td data-col="money-out" data-label="Money out">₹8,04,000 · 58%<span class="sub">EMI ₹2,20,000 / Other ₹5,84,000</span></td>
+      <td data-col="invested" data-label="Invested">₹1,85,000 · 13%</td>
+      <td data-col="cash" data-label="Cash left">₹3,92,000 · 28%<span class="sub">₹57,000 owed on card</span></td>
+
+    </tr><tr class="mo" data-testid="sum-avg"><td>Monthly avg</td>
+      <td data-col="money-in" data-label="Money in">₹2,76,200</td>
+      <td data-col="money-out" data-label="Money out">₹1,60,800 · 58%<span class="sub">EMI ₹44,000 / Other ₹1,16,800</span></td>
+      <td data-col="invested" data-label="Invested">₹37,000 · 13%</td>
+      <td data-col="cash" data-label="Cash left">₹78,400 · 28%</td>
+</tr></tfoot>
+  </table>
+</div>
+<p class="muted note2">Every month: Money in = Money out + Invested + Cash left. Months without a check-in are marked and left out of the totals.</p>
+
+
+
+<script src="/demo/static/js/reports.js" defer></script>
+
+    </main>
+  </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Form"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<header class="dhead"><h2>Edit commitment</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form id="cform" class="dbody" method="post" action="/demo/commitments" hx-post="/demo/commitments" hx-target="#drawer-body">
+  <input type="hidden" name="id" value="cm-prime">
+  
+  <label class="field"><span>Name</span><input name="name" value="Amazon Prime" placeholder="e.g. PPFAS SIP"></label>
+  <div class="two">
+    <label class="field"><span>Type</span>
+      <select name="type" aria-label="Type" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="debt">Debt (EMI)</option><option value="sip">SIP</option><option value="subscription" selected>Subscription</option><option value="bills">Bills</option></select></label>
+    <label class="field"><span>Amount (₹)</span><input name="amount" value="2,000" inputmode="decimal"></label>
+  </div>
+  <label class="field"><span>Owner</span>
+    <select name="owner" aria-label="Owner" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+      <option value="p-1-meera">Meera</option><option value="p-2-arjun" selected>Arjun</option></select></label>
+  <label class="field"><span>Linked account (optional)</span>
+    <select name="account" aria-label="Linked account"><option value="">None</option>
+      <option value="a-a-card2" selected>Amazon Pay ICICI</option><option value="a-a-asian">Asian Paints</option><option value="a-a-sav">Axis Bank Everyday</option><option value="a-a-idx">Axis Nasdaq 100 FoF</option><option value="a-a-car">Car loan</option><option value="a-a-dgold">Digital gold</option><option value="a-a-us">Franklin US Opportunities FoF</option><option value="a-a-brk">Groww</option><option value="a-a-hyb">HDFC Balanced Advantage</option><option value="a-a-debt">HDFC Short Term</option><option value="a-a-loan">Home loan</option><option value="a-a-card3">IDFC FIRST Millennia</option><option value="a-a-sav3">IDFC FIRST Rainy Day</option><option value="a-a-card">IndianOil HDFC</option><option value="a-a-arb">Kotak Arbitrage</option><option value="a-a-sav2">Kotak Salary</option><option value="a-a-lt">Larsen &amp; Toubro</option><option value="a-a-lent">Loan to Kabir</option><option value="a-a-small">Nippon India Small Cap</option><option value="a-a-rel">Reliance Industries</option><option value="a-a-sbin">State Bank of India</option><option value="a-a-tata">Tata Steel</option></select></label>
+  <div class="two">
+    <label class="field"><span>Due day</span><input name="due_day" value="12" inputmode="numeric"></label>
+    <label class="field"><span>Payment</span>
+      <select name="payment" aria-label="Payment" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="fixed" selected>Fixed</option><option value="one-time">One-time</option></select></label>
+  </div>
+  
+  <div class="two">
+    <label class="field"><span>Frequency</span>
+      <select name="frequency" aria-label="Frequency" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="monthly">Monthly</option><option value="yearly" selected>Yearly</option></select></label>
+    <label class="field"><span>Due month</span>
+      <select name="due_month" aria-label="Due month"><option value="">Pick…</option><option value="1">Jan</option><option value="2">Feb</option><option value="3" selected>Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select>
+      </label>
+  </div>
+  
+  <label class="field"><span><input type="checkbox" name="autopay" value="1" checked> Autopay enabled</span></label>
+  <label class="field"><span><input type="checkbox" name="active" value="1" checked> Active (inactive ones never prefill a check-in)</span></label>
+  <div class="actions"><button type="button" class="secondary phoneonly" data-close>Cancel</button><button type="submit">Save</button></div>
+  <footer class="dfoot"><button type="submit" class="linkbtn" form="cdelete">Delete commitment</button></footer>
+</form>
+<form id="cdelete" method="post" action="/demo/commitments/cm-prime/delete"></form>

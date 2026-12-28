@@ -1,0 +1,38 @@
+
+<header class="dhead"><h2>Edit commitment</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form id="cform" class="dbody" method="post" action="/demo/commitments" hx-post="/demo/commitments" hx-target="#drawer-body">
+  <input type="hidden" name="id" value="cm-edu">
+  
+  <label class="field"><span>Name</span><input name="name" value="Education loan EMI" placeholder="e.g. PPFAS SIP"></label>
+  <div class="two">
+    <label class="field"><span>Type</span>
+      <select name="type" aria-label="Type" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="debt" selected>Debt (EMI)</option><option value="sip">SIP</option><option value="subscription">Subscription</option><option value="bills">Bills</option></select></label>
+    <label class="field"><span>Amount (₹)</span><input name="amount" value="8,000" inputmode="decimal"></label>
+  </div>
+  <label class="field"><span>Owner</span>
+    <select name="owner" aria-label="Owner" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+      <option value="p-1-meera" selected>Meera</option><option value="p-2-arjun">Arjun</option></select></label>
+  <label class="field"><span>Linked account</span>
+    <select name="account" aria-label="Linked account"><option value="">None</option>
+      <option value="a-m-car">Car loan</option><option value="a-m-edu" selected>Education loan</option></select></label>
+  <div class="two">
+    <label class="field"><span>Due day</span><input name="due_day" value="5" inputmode="numeric"></label>
+    <label class="field"><span>Payment</span>
+      <select name="payment" aria-label="Payment" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="fixed" selected>Fixed</option><option value="one-time">One-time</option></select></label>
+  </div>
+  
+  <div class="two">
+    <label class="field"><span>Frequency</span>
+      <select name="frequency" aria-label="Frequency" hx-get="/demo/commitments/drawer/" hx-trigger="change" hx-include="#cform" hx-target="#drawer-body">
+        <option value="monthly" selected>Monthly</option><option value="yearly">Yearly</option></select></label>
+    
+  </div>
+  
+  <label class="field"><span><input type="checkbox" name="autopay" value="1" checked> Autopay enabled</span></label>
+  <label class="field"><span><input type="checkbox" name="active" value="1" checked> Active (inactive ones never prefill a check-in)</span></label>
+  <div class="actions"><button type="button" class="secondary phoneonly" data-close>Cancel</button><button type="submit">Save</button></div>
+  <footer class="dfoot"><button type="submit" class="linkbtn" form="cdelete">Delete commitment</button></footer>
+</form>
+<form id="cdelete" method="post" action="/demo/commitments/cm-edu/delete"></form>

@@ -1,0 +1,62 @@
+baseURL: https://getmunshiji.in/docs/
+locale: en-IN
+title: Munshiji Docs
+enableRobotsTXT: true
+enableGitInfo: false
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Docs
+      pageRef: /
+      weight: 1
+    - name: Demo
+      url: https://getmunshiji.in/demo/
+      weight: 2
+    - name: Home
+      url: https://getmunshiji.in/
+      weight: 3
+    - name: Search
+      weight: 4
+      params:
+        type: search
+    - name: GitHub
+      weight: 5
+      url: https://github.com/schadokar/munshiji
+      params:
+        icon: github
+
+params:
+  description: How to install and use Munshiji, the local-first monthly money check-in for Indian households.
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/logo.webp
+      dark: images/logo.webp
+      width: 32
+      height: 32
+  page:
+    width: normal
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    enable: true
+    displayCopyright: false
+    displayPoweredBy: false
+  editURL:
+    enable: false
+  search:
+    enable: true
+    type: flexsearch

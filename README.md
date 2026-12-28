@@ -1,48 +1,65 @@
-# Munshiji
+<p align="center">
+  <img src="public/munshiji-hero.webp" alt="Munshiji, a traditional Indian scribe writing in a ledger" width="240">
+</p>
 
-**Your Personal Finance Ledger-Keeper**
+<h1 align="center">Munshiji</h1>
 
-A self-hosted personal finance dashboard built for India. Track net worth, investments, loans, insurance, salary, and financial goals — with first-class support for EPF, NPS, PPF, SSY, and 13+ Indian account types.
+<p align="center"><strong>Your Personal Finance Ledger-Keeper</strong><br>
+<a href="https://getmunshiji.in">getmunshiji.in</a></p>
 
----
+Munshiji is a local-first money app for Indian households. Type your account balances once a month, and it works out your net worth, spending and savings. It runs on your own computer, and your data stays with you.
 
-## Why Munshiji?
+**[Try the live demo](https://getmunshiji.in/demo/)** · **[Install](https://getmunshiji.in/docs/getting-started/install/)** · **[Read the docs](https://getmunshiji.in/docs/)**
 
-Managing personal finances in India means juggling EPF statements, NPS tiers, PPF passbooks, mutual fund folios, insurance policies, and payslips with 15+ line items. Generic finance apps don't understand these instruments. Spreadsheets break at scale.
+This repository holds the website: the landing page, the docs and the live demo. The app itself is at [schadokar/munshiji](https://github.com/schadokar/munshiji).
 
-Munshiji is a single dashboard that speaks Indian finance natively — from HRA breakdowns in your payslip to wealth health scoring that factors in your emergency fund, insurance adequacy, and debt-to-asset ratio. Fully self-hosted, all calculations run locally — your financial data never leaves your machine.
+## What Munshiji does
 
-## Features
+- **Monthly snapshot:** one form, once a month, prefilled from last month. No daily expense logging.
+- **Dashboard:** net worth, savings rate, where the money went, asset mix and goals on one page.
+- **Investments:** mutual funds, stocks, FDs, RDs, PPF, EPF, NPS and gold, with what you put in and the gain.
+- **Loans:** rate, EMI, projected payoff and interest left. Money you have lent to others, too.
+- **Goals:** set a target and fund it with a share of real accounts.
+- **Household:** a profile for each family member, plus one combined view.
+- **Reports and insights:** monthly money in and out, emergency cover, EMI to income, savings rate and debt to assets.
+- **Your data:** daily automatic backups, restore and export. Nothing is sent anywhere.
 
-### Dashboard & Net Worth
-Track your complete financial picture at a glance — KPIs, net worth trends, asset distribution across equity, debt, commodity, hybrid, and cash. View portfolio returns, income distribution, and a full balance sheet. Option to exclude retirement accounts for liquid net worth view.
+## Documentation
 
-### Accounts
-Manage **13+ account types**: Bank, Brokerage, NPS Tier 1 & 2, EPF, EPS, Credit Card, Loan (Home/Vehicle/Personal/Education), FD, RD, PPF, SSY, and Cash. Track interest rates, maturity dates, EMI amounts, and active/inactive status. See net position, total assets, total liabilities, and monthly EMI at a glance.
+| Read this | For |
+|---|---|
+| [Install](https://getmunshiji.in/docs/getting-started/install/) | macOS, Linux, Windows and Docker; upgrade and uninstall |
+| [First run](https://getmunshiji.in/docs/getting-started/first-run/) | Set up the household and take the first snapshot |
+| [Monthly snapshot](https://getmunshiji.in/docs/guides/check-in/) | The form that drives everything |
+| [Guides](https://getmunshiji.in/docs/guides/) | Accounts, SIPs, loans, goals, reports and backups |
+| [How the numbers work](https://getmunshiji.in/docs/reference/how-the-numbers-work/) | How each figure is calculated |
+| [Security](https://getmunshiji.in/docs/reference/security/) | How your data is protected |
+| [FAQ](https://getmunshiji.in/docs/reference/faq/) | Common questions and problems |
 
-### Investment Portfolio
-Track stocks and mutual funds across brokerage accounts. Monitor unrealised P&L, performance charts with period filters (3M, 6M, 12M, YTD), and asset class allocation. Import holdings from broker statements (CAS/CSV/Excel/PDF). Monthly snapshot tracking for historical performance.
+## Working on this site
 
-### Income & Payslips
-Record employments (FTE, contractor, consultant, intern) with UAN and PF account numbers. Detailed payslip management with **14+ earnings fields** (base salary, HRA, LTA, special allowance, flexible pay) and **deductions** (EPF, VPF, NPS, professional tax, TDS, ESI, LWF). YTD summaries per employer with payslip prefilling.
+| Page | Files | How to change it |
+|---|---|---|
+| `/` | `index.html`, `style.css`, `script.js`, `public/` | Edit directly |
+| `/docs/` | `docs-site/content/` | Edit the Markdown files |
+| `/demo/` | `demo/` | Generated: run `make demo-export` in the app repository, then copy `build/docs/demo/` here. Edits made by hand are lost at the next export. |
 
-### Insurance
-Track Health, Term Life, Critical Illness, Disability, Vehicle, and Home policies. Monitor sum assured, premiums, payment frequency, nominees, and policy periods. Flag employer-provided policies. See total active policies, coverage, and annual premium.
+**Preview the landing page and demo.** From the repository root, then open <http://localhost:8000>:
 
-### Wealth Health
-Composite **financial health score (0-100)** based on debt-to-asset ratio, solvency, and month-over-month growth. Three analysis views:
-- **Wealth Health** — 12-month net worth trend, monthly change, asset allocation, debt trend, burn rate
-- **Safety Net** — Emergency fund adequacy, life insurance vs 10x income benchmark, health coverage, employment security
-- **Cash Flow** — Monthly inflow, investment, debt paydown, and surplus tracking
+```sh
+python3 -m http.server
+```
 
-### Financial Goals
-Set financial goals and map them to assets **across profiles** — each asset gets a contribution weightage (must sum to 100%). Track progress against targets with velocity-based ETA estimation using last 3 months of history. Goals span your entire Nest, not just one profile.
+**Preview the docs.** Needs [Hugo](https://gohugo.io/installation/) and Go. Then open <http://localhost:1313/docs/>:
 
-### Insights
-Locally computed financial insights based on standard formulas — debt-to-solvency ratio, liquidity analysis, and other metrics derived from your assets, liabilities, expenses, and budget. **All calculations run on your device. No data leaves your machine.**
+```sh
+hugo server --source docs-site
+```
 
-### Loan Analyser
-Amortization calculator with auto-generated loan snapshots — each month's balance automatically computed as previous balance minus EMI.
+**Publish.** Every push to `main` builds all three and deploys them to [getmunshiji.in](https://getmunshiji.in).
 
-### Nest (Multi-Profile)
-A Nest groups multiple financial profiles — individual family members, households, or separate financial personas. Each profile has its own accounts, holdings, and snapshots. The **Nest Overview** provides a combined dashboard across all profiles, giving a unified view of total household net worth and finances. Switch between profiles from the sidebar.
+## Licence
+
+Munshiji is source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). You can use, change and share it for any noncommercial purpose, including running your own household's money. Commercial use needs a separate licence from the author.
+
+Copyright 2026 Shubham Chadokar (https://getmunshiji.in)
