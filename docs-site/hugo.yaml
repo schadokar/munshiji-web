@@ -1,4 +1,4 @@
-baseURL: https://munshiji.xyz/docs/
+baseURL: https://getmunshiji.in/docs/
 locale: en-IN
 title: Munshiji Docs
 enableRobotsTXT: true
@@ -21,10 +21,10 @@ menu:
       pageRef: /
       weight: 1
     - name: Demo
-      url: https://munshiji.xyz/demo/
+      url: https://getmunshiji.in/demo/
       weight: 2
     - name: Home
-      url: https://munshiji.xyz/
+      url: https://getmunshiji.in/
       weight: 3
     - name: Search
       weight: 4

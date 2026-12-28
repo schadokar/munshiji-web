@@ -5,11 +5,11 @@
 <h1 align="center">Munshiji</h1>
 
 <p align="center"><strong>Your Personal Finance Ledger-Keeper</strong><br>
-<a href="https://munshiji.xyz">munshiji.xyz</a></p>
+<a href="https://getmunshiji.in">getmunshiji.in</a></p>
 
 Munshiji is a local-first money app for Indian households. Type your account balances once a month, and it works out your net worth, spending and savings. It runs on your own computer, and your data stays with you.
 
-**[Try the live demo](https://munshiji.xyz/demo/)** · **[Install](https://munshiji.xyz/docs/getting-started/install/)** · **[Read the docs](https://munshiji.xyz/docs/)**
+**[Try the live demo](https://getmunshiji.in/demo/)** · **[Install](https://getmunshiji.in/docs/getting-started/install/)** · **[Read the docs](https://getmunshiji.in/docs/)**
 
 This repository holds the website: the landing page, the docs and the live demo. The app itself is at [schadokar/munshiji](https://github.com/schadokar/munshiji).
 
@@ -28,13 +28,13 @@ This repository holds the website: the landing page, the docs and the live demo.
 
 | Read this | For |
 |---|---|
-| [Install](https://munshiji.xyz/docs/getting-started/install/) | macOS, Linux, Windows and Docker; upgrade and uninstall |
-| [First run](https://munshiji.xyz/docs/getting-started/first-run/) | Set up the household and take the first snapshot |
-| [Monthly snapshot](https://munshiji.xyz/docs/guides/check-in/) | The form that drives everything |
-| [Guides](https://munshiji.xyz/docs/guides/) | Accounts, SIPs, loans, goals, reports and backups |
-| [How the numbers work](https://munshiji.xyz/docs/reference/how-the-numbers-work/) | How each figure is calculated |
-| [Security](https://munshiji.xyz/docs/reference/security/) | How your data is protected |
-| [FAQ](https://munshiji.xyz/docs/reference/faq/) | Common questions and problems |
+| [Install](https://getmunshiji.in/docs/getting-started/install/) | macOS, Linux, Windows and Docker; upgrade and uninstall |
+| [First run](https://getmunshiji.in/docs/getting-started/first-run/) | Set up the household and take the first snapshot |
+| [Monthly snapshot](https://getmunshiji.in/docs/guides/check-in/) | The form that drives everything |
+| [Guides](https://getmunshiji.in/docs/guides/) | Accounts, SIPs, loans, goals, reports and backups |
+| [How the numbers work](https://getmunshiji.in/docs/reference/how-the-numbers-work/) | How each figure is calculated |
+| [Security](https://getmunshiji.in/docs/reference/security/) | How your data is protected |
+| [FAQ](https://getmunshiji.in/docs/reference/faq/) | Common questions and problems |
 
 ## Working on this site
 
@@ -56,10 +56,10 @@ python3 -m http.server
 hugo server --source docs-site
 ```
 
-**Publish.** Every push to `main` builds all three and deploys them to [munshiji.xyz](https://munshiji.xyz).
+**Publish.** Every push to `main` builds all three and deploys them to [getmunshiji.in](https://getmunshiji.in).
 
 ## Licence
 
 Munshiji is source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). You can use, change and share it for any noncommercial purpose, including running your own household's money. Commercial use needs a separate licence from the author.
 
-Copyright 2026 Shubham Chadokar (https://munshiji.xyz)
+Copyright 2026 Shubham Chadokar (https://getmunshiji.in)

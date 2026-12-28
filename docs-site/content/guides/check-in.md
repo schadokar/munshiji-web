@@ -1,14 +1,13 @@
 ---
-title: Monthly check-in
+title: Monthly snapshot
 weight: 2
 ---
 
 This page is being written.
 
-{{< shot "checkin-new" "The check-in form" >}}
+{{< shot "checkin-new" "The snapshot form" >}}
 
 {{< clip "checkin-live" "The Live panel updating while balances are typed" >}}
 
-{{< shot "checkins" "The list of past check-ins" >}}
 
-{{< demo "checkins/" >}}
+{{< demo "checkins/new/" >}}

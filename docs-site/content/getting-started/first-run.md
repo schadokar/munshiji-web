@@ -3,8 +3,8 @@ title: First run
 weight: 2
 ---
 
-The first time you start Munshiji, you set up your household, add your accounts and make your first
-check-in. It takes about fifteen minutes. Keep your latest bank, card, investment and loan
+The first time you start Munshiji, you set up your household, add your accounts and take your first
+snapshot. It takes about fifteen minutes. Keep your latest bank, card, investment and loan
 statements at hand.
 
 A few words that Munshiji uses throughout:
@@ -12,7 +12,7 @@ A few words that Munshiji uses throughout:
 - **Login:** someone who can sign in to Munshiji.
 - **Profile:** whose money it is: you, your spouse, a parent. A profile is not a login.
 - **Account:** a financial account: a savings account, a credit card, a mutual fund, a loan.
-- **Check-in:** once a month, you type the balance of every account.
+- **Snapshot:** once a month, you type the balance of every account.
 
 {{% steps %}}
 
@@ -45,7 +45,7 @@ sign-up.
 
 ### Add your accounts
 
-Open **Accounts** and choose **+ Add account**. Each account has a kind, an owner profile, a
+Open **Snapshot** and choose **+ Add account**. Each account has a kind, an owner profile, a
 currency and an optional tag.
 
 - **Banks, brokerages and mutual funds** can be picked from the built-in list. If yours is not
@@ -58,26 +58,26 @@ currency and an optional tag.
   tenure, the first EMI date and the EMI. Munshiji suggests an EMI, but type the figure on your
   bank's statement: that is the one it keeps.
 
-{{< shot "accounts" "The Accounts page, grouped by kind, with a brokerage and its mutual funds" >}}
+{{< shot "accounts" "The Snapshot page, grouped by kind, with a brokerage and its mutual funds" >}}
 
-### Make your first check-in
+### Take your first snapshot
 
-Choose **+ Check-in**, pick a profile and type each account's balance from your statements:
+Choose **Take snapshot**, pick a profile and type each account's balance from your statements:
 
 - For savings accounts and investments, what you have.
 - For credit cards and loans, what you owe.
 - For a loan, the principal outstanding after the latest EMI, as printed on the loan statement.
 
-This first check-in is the **baseline**. There is nothing to compare it with yet, so the dashboard
+This first snapshot is the **baseline**. There is nothing to compare it with yet, so the dashboard
 shows your balances and net worth, but no spending.
 
-{{< shot "checkin-new" "The check-in form: each account's last balance next to the new one" >}}
+{{< shot "checkin-new" "The snapshot form: each account's last balance next to the new one" >}}
 
 Repeat for each profile.
 
-### Check in again next month
+### Take a snapshot again next month
 
-Next month, choose **+ Check-in** again. The form is filled in from your last check-in, so you only
+Next month, choose **Take snapshot** again. The form is filled in from your last snapshot, so you only
 change what moved:
 
 - Update the balances.
@@ -87,19 +87,19 @@ change what moved:
 From now on, the dashboard shows where the month's money went: spent, invested, loan principal
 repaid and added to cash. While you type, a panel on the right shows the numbers update.
 
-{{< clip "checkin-live" "Typing balances on a check-in while the Live panel updates" >}}
+{{< clip "checkin-live" "Typing balances on a snapshot while the Live panel updates" >}}
 
-{{< shot "dashboard" "The dashboard after two check-ins: net worth, income, spending and where the money went" >}}
+{{< shot "dashboard" "The dashboard after two snapshots: net worth, income, spending and where the money went" >}}
 
 {{% /steps %}}
 
-You can edit or delete any past check-in later. Check-ins are per profile and per month.
+You can edit or delete any past snapshot later. Snapshots are per profile and per month.
 
 {{< demo "" >}}
 
 ## Next
 
-- [Monthly check-in](../../guides/check-in/): the form, section by section.
+- [Monthly snapshot](../../guides/check-in/): the form, section by section.
 - [How the numbers work](../../reference/how-the-numbers-work/): how spending is worked out from
   your balances.
 - [Backup, restore and export](../../guides/backup/): set up automatic backups early.

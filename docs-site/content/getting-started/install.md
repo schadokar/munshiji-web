@@ -15,7 +15,7 @@ It runs on macOS (Apple silicon and Intel), Windows (64-bit) and Linux (64-bit I
 Open Terminal and run:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/schadokar/munshiji/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.sh | sh
 ```
 
 Munshiji is installed to `~/.local/bin/munshiji`. If that folder is not on your PATH, the script
@@ -25,7 +25,7 @@ prints the line to add to your shell profile. It does not edit your profile for 
 Open PowerShell and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/schadokar/munshiji/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.ps1 | iex
 ```
 
 Munshiji is installed to `%LOCALAPPDATA%\Programs\munshiji` and that folder is added to your user
@@ -35,8 +35,8 @@ PATH. Open a new PowerShell window afterwards so the PATH change takes effect.
 
 The script downloads the latest release for your computer, checks it against the published SHA-256
 checksums, and installs it. It needs no admin rights and does not start the app. You can read it
-first: [install.sh](https://github.com/schadokar/munshiji/blob/main/install.sh) and
-[install.ps1](https://github.com/schadokar/munshiji/blob/main/install.ps1).
+first: [install.sh](https://github.com/schadokar/munshiji-releases/blob/main/install.sh) and
+[install.ps1](https://github.com/schadokar/munshiji-releases/blob/main/install.ps1).
 
 ## Start Munshiji
 
@@ -59,13 +59,13 @@ Set `MUNSHIJI_VERSION` to a release tag:
 {{< tabs >}}
 {{< tab name="macOS and Linux" >}}
 ```sh
-curl -fsSL https://raw.githubusercontent.com/schadokar/munshiji/main/install.sh | MUNSHIJI_VERSION=v1.0.0 sh
+curl -fsSL https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.sh | MUNSHIJI_VERSION=v1.0.0 sh
 ```
 {{< /tab >}}
 {{< tab name="Windows" >}}
 ```powershell
 $env:MUNSHIJI_VERSION = 'v1.0.0'
-irm https://raw.githubusercontent.com/schadokar/munshiji/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.ps1 | iex
 ```
 {{< /tab >}}
 {{< /tabs >}}
@@ -95,7 +95,7 @@ another folder. The container does not open a browser; open <http://127.0.0.1:70
 ### Download by hand
 
 Download the archive for your system from the
-[Releases page](https://github.com/schadokar/munshiji/releases), check it against `checksums.txt`,
+[Releases page](https://github.com/schadokar/munshiji-releases/releases), check it against `checksums.txt`,
 unpack it and run `./munshiji` (`munshiji.exe` on Windows).
 
 ### Build from source

@@ -5,7 +5,7 @@ weight: 1
 
 This page is being written.
 
-{{< shot "accounts" "The Accounts page" >}}
+{{< shot "accounts" "The Snapshot page" >}}
 
 {{< shot "account-drawer" "Adding an account" >}}
 

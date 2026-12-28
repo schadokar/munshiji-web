@@ -1,5 +1,5 @@
-# Builds munshiji.xyz: the landing page at /, Hugo docs at /docs, the static demo at /demo (D-101).
-# Needs Settings > Pages > Source = "GitHub Actions" (custom domain munshiji.xyz stays as set there).
+# Builds getmunshiji.in: the landing page at /, Hugo docs at /docs, the static demo at /demo (D-101).
+# Needs Settings > Pages > Source = "GitHub Actions" (custom domain getmunshiji.in stays as set there).
 name: Pages
 
 on:
