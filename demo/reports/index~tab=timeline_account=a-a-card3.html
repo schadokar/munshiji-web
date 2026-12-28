@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
+<title>Reports · munshiji</title>
+<link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
+<link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
+<script src="/demo/static/vendor/htmx.min.js" defer></script>
+<script src="/demo/static/vendor/echarts.min.js" defer></script>
+<script src="/demo/static/js/datepick.js" defer></script>
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+  <svg data-testid="logo" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Munshiji">
+    <rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/>
+    <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text>
+  </svg>
+  <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
+</div>
+    <nav class="nav">
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
+      
+    </nav>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
+      <details class="dd">
+        <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
+        <div class="menu" data-testid="scope-menu">
+          <a href="/demo/scope?to=household&next=%2freports" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2freports">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2freports">Arjun</a>
+        </div>
+      </details>
+      <span class="spacer"></span>
+      
+      
+      <details class="dd right">
+        <summary class="avatar" data-testid="avatar">DE</summary>
+        <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
+      </details>
+    </header>
+    <main class="content">
+      <div class="phead"><div><h1>Reports</h1></div></div>
+      
+      
+<div class="pagehead">
+  <span class="tabs"><a class="tab" href="/demo/reports/index~tab=summary.html">Monthly summary</a><a class="tab on" href="/demo/reports/index~tab=timeline.html">Account timeline</a></span>
+  <span class="spacer"></span>
+  
+</div>
+
+
+
+<form method="get" action="/demo/reports" class="picker"><input type="hidden" name="tab" value="timeline">
+  <span class="muted">Account</span>
+  <select name="account" aria-label="Account" data-autosubmit>
+    <optgroup label="Cash &amp; bank"><option value="a-a-sav">Axis Bank Everyday · Arjun</option><option value="a-m-sav">HDFC Bank Salary · Meera</option><option value="a-m-sav3">ICICI Travel Savings · Meera</option><option value="a-a-sav3">IDFC FIRST Rainy Day · Arjun</option><option value="a-a-sav2">Kotak Salary · Arjun</option><option value="a-m-sav2">SBI Emergency Savings · Meera</option></optgroup><optgroup label="Investments"><option value="a-a-asian">Asian Paints · Arjun</option><option value="a-m-elss">Axis ELSS Tax Saver · Meera</option><option value="a-a-idx">Axis Nasdaq 100 FoF · Arjun</option><option value="a-a-dgold">Digital gold · Arjun</option><option value="a-a-us">Franklin US Opportunities FoF · Arjun</option><option value="a-m-gold">Gold coins · Meera</option><option value="a-a-hyb">HDFC Balanced Advantage · Arjun</option><option value="a-m-hdfc">HDFC Bank · Meera</option><option value="a-m-liq">HDFC Liquid · Meera</option><option value="a-m-mid">HDFC Mid Cap · Meera</option><option value="a-a-debt">HDFC Short Term · Arjun</option><option value="a-m-itc">ITC · Meera</option><option value="a-m-infy">Infosys · Meera</option><option value="a-a-arb">Kotak Arbitrage · Arjun</option><option value="a-m-intl">Kotak Global Innovation FoF · Meera</option><option value="a-a-lt">Larsen &amp; Toubro · Arjun</option><option value="a-a-small">Nippon India Small Cap · Arjun</option><option value="a-m-ppf">PPF · Meera</option><option value="a-m-flexi">Parag Parikh Flexi Cap · Meera</option><option value="a-a-rel">Reliance Industries · Arjun</option><option value="a-a-sbin">State Bank of India · Arjun</option><option value="a-m-tcs">TCS · Meera</option><option value="a-a-tata">Tata Steel · Arjun</option><option value="a-m-fd">Tax-saver FD · Meera</option><option value="a-m-idx">UTI Nifty 50 Index · Meera</option></optgroup><optgroup label="Money lent"><option value="a-a-lent">Loan to Kabir · Arjun</option></optgroup><optgroup label="Credit cards"><option value="a-a-card2">Amazon Pay ICICI · Arjun</option><option value="a-m-card3">Axis Atlas · Meera</option><option value="a-m-card">HDFC Regalia Gold · Meera</option><option value="a-a-card3" selected>IDFC FIRST Millennia · Arjun</option><option value="a-a-card">IndianOil HDFC · Arjun</option><option value="a-m-card2">SBI Cashback · Meera</option></optgroup><optgroup label="Loans"><option value="a-a-car">Car loan · Arjun</option><option value="a-m-car">Car loan · Meera</option><option value="a-m-edu">Education loan · Meera</option><option value="a-a-loan">Home loan · Arjun</option></optgroup>
+  </select><noscript><button type="submit">Show</button></noscript>
+  <span class="muted" data-testid="tl-info">Credit card · 6 check-ins</span>
+</form>
+
+
+
+<div class="card panel"><div id="line" role="img" aria-label="Value at each check-in"></div>
+  <script type="application/json" id="line-data">{"labels":["30 Jun","31 Jul","31 Aug","30 Sep","31 Oct","30 Nov"],"values":[0,200000,0,200000,0,100000]}</script></div>
+<div class="card tablecard">
+  <div class="card-h"><h3>By check-in</h3><span class="muted">from the owner's check-ins</span></div>
+  <table class="rtable">
+    <tr data-testid="tl-head"><th>Check-in</th><th>Outstanding</th><th>Change</th><th>Contributions</th><th>Expenses charged to it</th><th>Withdrawals in</th><th>Withdrawals out</th></tr>
+    <tr class="tl" data-testid="tl-row">
+      <td>30 Nov 2026</td><td>₹1,000</td>
+      <td class="chg"><span class="bad">▲ ₹1,000</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr><tr class="tl" data-testid="tl-row">
+      <td>31 Oct 2026</td><td>₹0</td>
+      <td class="chg"><span class="good">▼ ₹2,000</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr><tr class="tl" data-testid="tl-row">
+      <td>30 Sep 2026</td><td>₹2,000</td>
+      <td class="chg"><span class="bad">▲ ₹2,000</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr><tr class="tl" data-testid="tl-row">
+      <td>31 Aug 2026</td><td>₹0</td>
+      <td class="chg"><span class="good">▼ ₹2,000</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr><tr class="tl" data-testid="tl-row">
+      <td>31 Jul 2026</td><td>₹2,000</td>
+      <td class="chg"><span class="bad">▲ ₹2,000</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr><tr class="tl" data-testid="tl-row">
+      <td>30 Jun 2026<span class="missing">baseline</span></td><td>₹0</td>
+      <td class="chg"><span class="muted">—</span></td>
+      <td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td><td><span class="muted">—</span></td>
+    </tr>
+  </table>
+</div>
+
+
+
+
+<script src="/demo/static/js/reports.js" defer></script>
+
+    </main>
+  </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Form"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
+
+</body>
+</html>

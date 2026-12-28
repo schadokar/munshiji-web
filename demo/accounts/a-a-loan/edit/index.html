@@ -1,12 +1,13 @@
 
 <header class="dhead"><h2>Edit account</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
-<form id="acctform" class="dbody" method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
+<form id="acctform" class="dbody" novalidate method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
   <input type="hidden" name="edit" value="a-a-loan">
+  
   <label class="field"><span>Name</span><input id="name" name="name" value="Home loan" placeholder="e.g. SBI Car Loan"></label>
 
   <label class="field"><span>Kind</span>
     <select name="kind" aria-label="Kind" disabled>
-      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Gold</option></optgroup><optgroup label="Loans"><option value="home_loan" selected>Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
+      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option><option value="prepaid_wallet">Prepaid wallet</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Physical gold</option><option value="digital_gold">Digital gold</option></optgroup><optgroup label="Loans"><option value="home_loan" selected>Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
     </select></label>
   <input type="hidden" name="kind" value="home_loan">
   <p class="hint">Kind is fixed after saving.
@@ -29,6 +30,8 @@
   
 
   
+
+  
   <div class="loanblock" data-testid="loan-terms">
     <h3>Loan terms <span class="muted">shown because kind is a loan</span></h3>
     <div class="two">
@@ -41,8 +44,18 @@
     <input type="hidden" name="emi_touched" id="emi_touched" value="1">
     <span id="emihint" class="hint">Formula gives ₹11,817. Keep the bank&#39;s figure if it differs.</span>
   </div>
+  <details class="loanblock" data-testid="extra"><summary>Additional details (optional) · 3 records</summary>
+    <div class="two">
+      <label class="field"><span>Property price</span><input name="asset_price" value="15,00,000" inputmode="decimal"></label>
+      <label class="field"><span>Processing fee</span><input name="fee" value="10,000" inputmode="decimal"></label>
+      <label class="field"><span>Down payment</span><input name="down_payment" value="3,00,000" inputmode="decimal"></label>
+      <label class="field"><span>Down payment date</span><input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="down_date" value="2019-11-10"></label>
+    </div>
+  </details>
   
   
+  <label class="field"><span>Amount owed</span><input name="current" value="7,68,000" inputmode="decimal" required></label>
+  <p class="hint">Saved into this month's snapshot.</p>
 
   <footer class="dfoot">
     <a class="hist" data-testid="history" href="/demo/reports/index~tab=timeline_account=a-a-loan.html">View history in Reports →</a>
@@ -50,6 +63,7 @@
     <button type="button" class="secondary" data-close>Cancel</button><button type="submit">Save account</button>
   </footer>
 </form>
+
 
 <details class="archive"><summary>Archive this account</summary>
   

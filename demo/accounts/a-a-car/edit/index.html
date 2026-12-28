@@ -1,0 +1,73 @@
+
+<header class="dhead"><h2>Edit account</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form id="acctform" class="dbody" novalidate method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
+  <input type="hidden" name="edit" value="a-a-car">
+  
+  <label class="field"><span>Name</span><input id="name" name="name" value="Car loan" placeholder="e.g. SBI Car Loan"></label>
+
+  <label class="field"><span>Kind</span>
+    <select name="kind" aria-label="Kind" disabled>
+      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option><option value="prepaid_wallet">Prepaid wallet</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Physical gold</option><option value="digital_gold">Digital gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan" selected>Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
+    </select></label>
+  <input type="hidden" name="kind" value="car_loan">
+  <p class="hint">Kind is fixed after saving.
+    </p>
+
+  
+
+  
+
+  <div class="two">
+    <label class="field"><span>Owner</span>
+      <select name="owner" aria-label="Owner" hx-get="/demo/accounts/drawer/" hx-trigger="change" hx-include="#acctform" hx-target="#drawer-body">
+        <option value="p-1-meera">Meera</option><option value="p-2-arjun" selected>Arjun</option></select></label>
+    <label class="field"><span>Currency</span>
+      <select name="currency" aria-label="Currency"><option selected>INR</option><option>USD</option><option>EUR</option></select></label>
+  </div>
+  <label class="field"><span>Tag (optional)</span>
+    <select name="tag" aria-label="Tag"><option value="">—</option><option selected>Bills</option><option>Dining</option><option>Education</option><option>Emergency</option><option>Entertainment</option><option>Expenses</option><option>Groceries</option><option>Home</option><option>Investment</option><option>Lent</option><option>Retirement</option><option>Salary</option><option>Savings</option><option>Shopping</option><option>Tax saving</option><option>Travel</option></select></label>
+
+  
+
+  
+
+  
+  <div class="loanblock" data-testid="loan-terms">
+    <h3>Loan terms <span class="muted">shown because kind is a loan</span></h3>
+    <div class="two">
+      <label class="field"><span>Principal</span><input name="principal" value="5,00,000" inputmode="decimal" hx-get="/demo/accounts/emi/" hx-trigger="input changed delay:250ms" hx-include="#acctform" hx-target="#emihint" hx-swap="outerHTML"></label>
+      <label class="field"><span>Rate % (annual)</span><input name="rate" value="9.5" inputmode="decimal" hx-get="/demo/accounts/emi/" hx-trigger="input changed delay:250ms" hx-include="#acctform" hx-target="#emihint" hx-swap="outerHTML"></label>
+      <label class="field"><span>Tenure (months)</span><input name="tenure" value="60" inputmode="numeric" hx-get="/demo/accounts/emi/" hx-trigger="input changed delay:250ms" hx-include="#acctform" hx-target="#emihint" hx-swap="outerHTML"></label>
+      <label class="field"><span>Start date</span><input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="start" value="2025-06-05"></label>
+    </div>
+    <label class="field"><span>EMI (as per bank)</span><input id="emi" name="emi" value="11,000" inputmode="decimal"></label>
+    <input type="hidden" name="emi_touched" id="emi_touched" value="1">
+    <span id="emihint" class="hint">Formula gives ₹10,501. Keep the bank&#39;s figure if it differs.</span>
+  </div>
+  <details class="loanblock" data-testid="extra"><summary>Additional details (optional)</summary>
+    <div class="two">
+      <label class="field"><span>Property price</span><input name="asset_price" value="" inputmode="decimal"></label>
+      <label class="field"><span>Processing fee</span><input name="fee" value="" inputmode="decimal"></label>
+      <label class="field"><span>Down payment</span><input name="down_payment" value="" inputmode="decimal"></label>
+      <label class="field"><span>Down payment date</span><input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="down_date" value=""></label>
+    </div>
+  </details>
+  
+  
+  <label class="field"><span>Amount owed</span><input name="current" value="3,42,000" inputmode="decimal" required></label>
+  <p class="hint">Saved into this month's snapshot.</p>
+
+  <footer class="dfoot">
+    <a class="hist" data-testid="history" href="/demo/reports/index~tab=timeline_account=a-a-car.html">View history in Reports →</a>
+    <span class="spacer"></span>
+    <button type="button" class="secondary" data-close>Cancel</button><button type="submit">Save account</button>
+  </footer>
+</form>
+
+
+<details class="archive"><summary>Archive this account</summary>
+  
+  <p class="hint">It leaves the list and future check-ins. Past values are kept; find it under "Show archived".</p>
+  <form method="post" action="/demo/accounts/a-a-car/archive"><button type="submit">Confirm archive</button></form>
+</details>
+

@@ -1,0 +1,54 @@
+
+<header class="dhead"><h2>Edit account</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<form id="acctform" class="dbody" novalidate method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
+  <input type="hidden" name="edit" value="a-a-card2">
+  
+  <label class="field"><span>Name</span><input id="name" name="name" value="Amazon Pay ICICI" placeholder="e.g. SBI Car Loan"></label>
+
+  <label class="field"><span>Kind</span>
+    <select name="kind" aria-label="Kind" disabled>
+      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option><option value="prepaid_wallet">Prepaid wallet</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card" selected>Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Physical gold</option><option value="digital_gold">Digital gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
+    </select></label>
+  <input type="hidden" name="kind" value="credit_card">
+  <p class="hint">Kind is fixed after saving.
+    </p>
+
+  
+
+  
+
+  <div class="two">
+    <label class="field"><span>Owner</span>
+      <select name="owner" aria-label="Owner" hx-get="/demo/accounts/drawer/" hx-trigger="change" hx-include="#acctform" hx-target="#drawer-body">
+        <option value="p-1-meera">Meera</option><option value="p-2-arjun" selected>Arjun</option></select></label>
+    <label class="field"><span>Currency</span>
+      <select name="currency" aria-label="Currency"><option selected>INR</option><option>USD</option><option>EUR</option></select></label>
+  </div>
+  <label class="field"><span>Tag (optional)</span>
+    <select name="tag" aria-label="Tag"><option value="">—</option><option>Bills</option><option>Dining</option><option>Education</option><option>Emergency</option><option>Entertainment</option><option selected>Expenses</option><option>Groceries</option><option>Home</option><option>Investment</option><option>Lent</option><option>Retirement</option><option>Salary</option><option>Savings</option><option>Shopping</option><option>Tax saving</option><option>Travel</option></select></label>
+
+  
+
+  
+  <label class="field"><span>Credit limit (optional)</span><input name="limit" value="1,50,000" inputmode="decimal" placeholder="e.g. 5,00,000"></label>
+  
+
+  
+  
+  <label class="field"><span>Amount owed</span><input name="current" value="9,000" inputmode="decimal" required></label>
+  <p class="hint">Saved into this month's snapshot.</p>
+
+  <footer class="dfoot">
+    <a class="hist" data-testid="history" href="/demo/reports/index~tab=timeline_account=a-a-card2.html">View history in Reports →</a>
+    <span class="spacer"></span>
+    <button type="button" class="secondary" data-close>Cancel</button><button type="submit">Save account</button>
+  </footer>
+</form>
+
+
+<details class="archive"><summary>Archive this account</summary>
+  
+  <p class="hint">It leaves the list and future check-ins. Past values are kept; find it under "Show archived".</p>
+  <form method="post" action="/demo/accounts/a-a-card2/archive"><button type="submit">Confirm archive</button></form>
+</details>
+

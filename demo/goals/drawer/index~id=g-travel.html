@@ -1,0 +1,43 @@
+
+<header class="dhead pinned"><button type="button" class="x phoneonly" data-close aria-label="Close">×</button><h2>Edit goal</h2><span class="spacer"></span><span class="dact"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" id="save" form="goalform">Save goal</button></span></header>
+<form id="goalform" class="dbody" method="post" action="/demo/goals" hx-post="/demo/goals" hx-target="#drawer-body">
+  <input type="hidden" name="id" value="g-travel">
+  <input type="hidden" name="prev" value="p-1-meera">
+  <label class="field"><span>Name</span><input name="name" value="Travel fund"></label>
+  <div class="two">
+    <label class="field"><span>Target (₹)</span><input name="target" value="2,00,000" inputmode="decimal" hx-post="/demo/goals/preview" hx-trigger="input changed delay:250ms" hx-include="#goalform" hx-target="#gsum" hx-swap="outerHTML"></label>
+    <label class="field"><span>Target date (optional)</span><input type="text" data-pick="month" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" inputmode="numeric" autocomplete="off" name="date" value="2027-08"></label>
+  </div>
+  <label class="field"><span>Milestone (₹, optional)</span><input name="milestone" value="1,00,000" inputmode="decimal"></label>
+  <div class="field"><span>Members: whose accounts can fund it</span></div>
+  <div class="members"><label style="background:color-mix(in srgb,hsl(217 70% 30%) 14%,var(--surface))"><input type="checkbox" name="member" value="p-1-meera" checked hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">Meera</label><label style="background:var(--surface)"><input type="checkbox" name="member" value="p-2-arjun" hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">Arjun</label></div>
+  
+  
+  <div class="field"><span>Funding: % of each account's value</span></div>
+  <div class="atable">
+    <div class="ar h"><span>Account</span><span>Value</span><span>Used by others</span><span class="r">This %</span><span></span></div>
+    <div class="ar" data-testid="alloc-row" data-id="a-m-sav3">
+      <span>ICICI Travel Savings<small>Meera</small></span><span>₹45,000</span>
+      <span><span id="st-a-m-sav3" class="st">
+  <span class="used"><i style="width:0%;background:var(--muted)"></i><i style="width:100%;background:var(--accent)"></i></span>
+  <small>0% other · 100% free</small>
+  </span></span>
+      <span><input class="pct" name="pct.a-m-sav3" value="100" placeholder="0" inputmode="decimal" aria-label="Funding % from ICICI Travel Savings" hx-post="/demo/goals/preview" hx-trigger="input changed delay:250ms" hx-include="#goalform" hx-target="#gsum" hx-swap="outerHTML">
+        </span>
+      <button type="button" class="x" name="remove" value="a-m-sav3" aria-label="Remove ICICI Travel Savings" hx-get="/demo/goals/drawer/" hx-include="#goalform" hx-target="#drawer-body">×</button></div>
+  </div>
+  <select name="add" aria-label="Add account" hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">
+    <option value="">Add account…</option>
+    <option value="a-m-elss">Axis ELSS Tax Saver · ₹86,000 · 0% used by others · Meera</option><option value="a-m-gold">Gold coins · ₹1.5 L · 0% used by others · Meera</option><option value="a-m-sav">HDFC Bank Salary · ₹4.4 L · 0% used by others · Meera</option><option value="a-m-liq">HDFC Liquid · ₹52,000 · 0% used by others · Meera</option><option value="a-m-itc">ITC · ₹24,000 · 0% used by others · Meera</option><option value="a-m-intl">Kotak Global Innovation FoF · ₹26,000 · 0% used by others · Meera</option><option value="a-m-sav2">SBI Emergency Savings · ₹1.3 L · 0% used by others · Meera</option><option value="a-m-tcs">TCS · ₹39,000 · 0% used by others · Meera</option>
+    <optgroup label="Fully used by other goals"><option value="a-m-hdfc" disabled>HDFC Bank · ₹70,000 · 100% used by others · Meera</option><option value="a-m-mid" disabled>HDFC Mid Cap · ₹98,000 · 100% used by others · Meera</option><option value="a-m-infy" disabled>Infosys · ₹56,000 · 100% used by others · Meera</option><option value="a-m-ppf" disabled>PPF · ₹3.1 L · 100% used by others · Meera</option><option value="a-m-flexi" disabled>Parag Parikh Flexi Cap · ₹1.3 L · 100% used by others · Meera</option><option value="a-m-fd" disabled>Tax-saver FD · ₹2.1 L · 100% used by others · Meera</option><option value="a-m-idx" disabled>UTI Nifty 50 Index · ₹1.8 L · 100% used by others · Meera</option></optgroup>
+  </select>
+  <p class="hint">Only cash and investment accounts of the members are listed. Money lent, cards and loans can't fund a goal.</p>
+  <div class="summary" id="gsum">
+  <div><span>Funded now</span><b>₹45,000</b></div>
+  <div><span>Target</span><span>₹2,00,000</span></div>
+  <div><span>Progress</span><span>23%</span></div>
+  
+</div>
+  <footer class="dfoot"><button type="submit" class="linkbtn" form="archiveform">Archive goal</button></footer>
+</form>
+<form id="archiveform" method="post" action="/demo/goals/g-travel/archive"></form>

@@ -67,9 +67,21 @@
     const sum = [...box.querySelectorAll(".amt:not(:disabled)")].reduce((t, i) => t + (parseFloat(i.value.replace(/[,\s]/g, "")) || 0), 0);
     box.querySelector("[data-sub]").textContent = "₹" + sum.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   };
+  // a lone entry with no amount has no × (data-lone)
+  const lone = (box) => {
+    const all = box.querySelectorAll(".conentry");
+    all.forEach((c) => c.toggleAttribute("data-lone", all.length === 1 && !c.querySelector(".amt").value.trim()));
+  };
   document.addEventListener("input", (e) => {
     const box = e.target.closest?.(".row.con");
-    if (box && e.target.matches(".amt")) resum(box);
+    if (box && e.target.matches(".amt")) {
+      resum(box);
+      lone(box);
+    }
+  });
+  document.addEventListener("htmx:afterSwap", (e) => {
+    const box = e.target.closest?.(".row.con");
+    if (box) lone(box);
   });
   // "Add SIPs" (D-082): off puts Invested back to the last check-in's and drops the SIP entries (hidden and
   // disabled, so they are neither summed nor sent); on restores both. Then the Live panel refreshes.
@@ -90,6 +102,12 @@
   });
   // the server already left the row out of the Live panel; now take it off the page
   document.addEventListener("htmx:afterRequest", (e) => {
-    if (e.detail.successful && e.target.hasAttribute("data-remove")) e.target.closest(".xrow, .row").remove();
+    if (!e.detail.successful || !e.target.hasAttribute("data-remove")) return;
+    const box = e.target.closest(".row.con");
+    e.target.closest(".conentry, .xrow, .row").remove();
+    if (box) {
+      resum(box);
+      lone(box);
+    }
   });
 })();

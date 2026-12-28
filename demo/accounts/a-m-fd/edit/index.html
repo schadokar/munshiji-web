@@ -1,12 +1,13 @@
 
 <header class="dhead"><h2>Edit account</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
-<form id="acctform" class="dbody" method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
+<form id="acctform" class="dbody" novalidate method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
   <input type="hidden" name="edit" value="a-m-fd">
+  
   <label class="field"><span>Name</span><input id="name" name="name" value="Tax-saver FD" placeholder="e.g. SBI Car Loan"></label>
 
   <label class="field"><span>Kind</span>
     <select name="kind" aria-label="Kind" disabled>
-      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit" selected>Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
+      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option><option value="prepaid_wallet">Prepaid wallet</option></optgroup><optgroup label="Brokerage"><option value="brokerage">Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit" selected>Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Physical gold</option><option value="digital_gold">Digital gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
     </select></label>
   <input type="hidden" name="kind" value="fixed_deposit">
   <p class="hint">Kind is fixed after saving.
@@ -29,7 +30,11 @@
   
 
   
+
   
+  <label class="field"><span>Invested</span><input name="invested" value="2,00,000" inputmode="decimal" required></label>
+  <label class="field"><span>Current</span><input name="current" value="2,08,000" inputmode="decimal" required></label>
+  <p class="hint">Saved into this month's snapshot.</p>
 
   <footer class="dfoot">
     <a class="hist" data-testid="history" href="/demo/reports/index~tab=timeline_account=a-m-fd.html">View history in Reports →</a>
@@ -38,8 +43,9 @@
   </footer>
 </form>
 
+
 <details class="archive"><summary>Archive this account</summary>
-  
+  <p class="warning" data-testid="goal-warning">Used by goals: Home down payment. Archiving takes it out of their funding.</p>
   <p class="hint">It leaves the list and future check-ins. Past values are kept; find it under "Show archived".</p>
   <form method="post" action="/demo/accounts/a-m-fd/archive"><button type="submit">Confirm archive</button></form>
 </details>

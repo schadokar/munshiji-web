@@ -1,5 +1,5 @@
 
-<header class="dhead pinned"><h2>New goal</h2><span class="spacer"></span><button type="button" class="secondary" data-close>Cancel</button><button type="submit" id="save" form="goalform">Save goal</button></header>
+<header class="dhead pinned"><button type="button" class="x phoneonly" data-close aria-label="Close">×</button><h2>New goal</h2><span class="spacer"></span><span class="dact"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" id="save" form="goalform">Save goal</button></span></header>
 <form id="goalform" class="dbody" method="post" action="/demo/goals" hx-post="/demo/goals" hx-target="#drawer-body">
   <input type="hidden" name="id" value="">
   <input type="hidden" name="prev" value="p-1-meera">
@@ -20,8 +20,8 @@
   </div>
   <select name="add" aria-label="Add account" hx-get="/demo/goals/drawer/" hx-trigger="change" hx-include="#goalform" hx-target="#drawer-body">
     <option value="">Add account…</option>
-    <option value="a-m-idx">Blue Chip Index Fund · ₹1.8 L · 0% used by others · Meera</option><option value="a-m-sav">Salary account · ₹3.1 L · 50% used by others · Meera</option><option value="a-m-fd">Tax-saver FD · ₹2.1 L · 0% used by others · Meera</option>
-    <optgroup label="Fully used by other goals"><option value="a-m-mid" disabled>Midcap Growth Fund · ₹83,000 · 100% used by others · Meera</option><option value="a-m-ppf" disabled>PPF · ₹3.1 L · 100% used by others · Meera</option></optgroup>
+    <option value="a-m-elss">Axis ELSS Tax Saver · ₹86,000 · 0% used by others · Meera</option><option value="a-m-gold">Gold coins · ₹1.5 L · 0% used by others · Meera</option><option value="a-m-sav">HDFC Bank Salary · ₹4.4 L · 0% used by others · Meera</option><option value="a-m-liq">HDFC Liquid · ₹52,000 · 0% used by others · Meera</option><option value="a-m-itc">ITC · ₹24,000 · 0% used by others · Meera</option><option value="a-m-intl">Kotak Global Innovation FoF · ₹26,000 · 0% used by others · Meera</option><option value="a-m-sav2">SBI Emergency Savings · ₹1.3 L · 0% used by others · Meera</option><option value="a-m-tcs">TCS · ₹39,000 · 0% used by others · Meera</option>
+    <optgroup label="Fully used by other goals"><option value="a-m-hdfc" disabled>HDFC Bank · ₹70,000 · 100% used by others · Meera</option><option value="a-m-mid" disabled>HDFC Mid Cap · ₹98,000 · 100% used by others · Meera</option><option value="a-m-sav3" disabled>ICICI Travel Savings · ₹45,000 · 100% used by others · Meera</option><option value="a-m-infy" disabled>Infosys · ₹56,000 · 100% used by others · Meera</option><option value="a-m-ppf" disabled>PPF · ₹3.1 L · 100% used by others · Meera</option><option value="a-m-flexi" disabled>Parag Parikh Flexi Cap · ₹1.3 L · 100% used by others · Meera</option><option value="a-m-fd" disabled>Tax-saver FD · ₹2.1 L · 100% used by others · Meera</option><option value="a-m-idx" disabled>UTI Nifty 50 Index · ₹1.8 L · 100% used by others · Meera</option></optgroup>
   </select>
   <p class="hint">Only cash and investment accounts of the members are listed. Money lent, cards and loans can't fund a goal.</p>
   <div class="summary" id="gsum">

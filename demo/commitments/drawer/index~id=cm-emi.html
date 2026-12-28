@@ -15,7 +15,7 @@
       <option value="p-1-meera">Meera</option><option value="p-2-arjun" selected>Arjun</option></select></label>
   <label class="field"><span>Linked account</span>
     <select name="account" aria-label="Linked account"><option value="">None</option>
-      <option value="a-a-loan" selected>Home loan</option></select></label>
+      <option value="a-a-car">Car loan</option><option value="a-a-loan" selected>Home loan</option></select></label>
   <div class="two">
     <label class="field"><span>Due day</span><input name="due_day" value="5" inputmode="numeric"></label>
     <label class="field"><span>Payment</span>
@@ -32,7 +32,7 @@
   
   <label class="field"><span><input type="checkbox" name="autopay" value="1" checked> Autopay enabled</span></label>
   <label class="field"><span><input type="checkbox" name="active" value="1" checked> Active (inactive ones never prefill a check-in)</span></label>
-  <div class="actions"><button type="submit">Save</button></div>
+  <div class="actions"><button type="button" class="secondary phoneonly" data-close>Cancel</button><button type="submit">Save</button></div>
   <footer class="dfoot"><button type="submit" class="linkbtn" form="cdelete">Delete commitment</button></footer>
 </form>
 <form id="cdelete" method="post" action="/demo/commitments/cm-emi/delete"></form>

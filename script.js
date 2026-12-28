@@ -45,114 +45,34 @@
     });
   }
 
-  /* --- Loops newsletter forms --- */
-  function submitHandler(event) {
-    event.preventDefault();
-    var container = event.target.parentNode;
-    var form = container.querySelector(".newsletter-form");
-    var formInput = container.querySelector(".newsletter-form-input");
-    var success = container.querySelector(".newsletter-success");
-    var errorContainer = container.querySelector(".newsletter-error");
-    var errorMessage = container.querySelector(".newsletter-error-message");
-    var backButton = container.querySelector(".newsletter-back-button");
-    var submitButton = container.querySelector(".newsletter-form-button");
-    var loadingButton = container.querySelector(".newsletter-loading-button");
-
-    const rateLimit = () => {
-      errorContainer.style.display = "flex";
-      errorMessage.innerText = "Too many signups, please try again in a little while";
-      submitButton.style.display = "none";
-      formInput.style.display = "none";
-      backButton.style.display = "block";
-    };
-
-    var time = new Date();
-    var timestamp = time.valueOf();
-    var previousTimestamp = localStorage.getItem("loops-form-timestamp");
-    if (previousTimestamp && Number(previousTimestamp) + 60000 > timestamp) {
-      rateLimit();
-      return;
-    }
-    localStorage.setItem("loops-form-timestamp", timestamp);
-
-    submitButton.style.display = "none";
-    loadingButton.style.display = "flex";
-
-    var formBody = "userGroup=&mailingLists=cmody2h7w2j360ixpg3zpdobh&email=" + encodeURIComponent(formInput.value);
-
-    fetch(event.target.action, {
-      method: "POST",
-      body: formBody,
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    })
-      .then((res) => [res.ok, res.json(), res])
-      .then(([ok, dataPromise, res]) => {
-        if (ok) {
-          success.style.display = "flex";
-          form.reset();
-        } else {
-          dataPromise.then(data => {
-            errorContainer.style.display = "flex";
-            errorMessage.innerText = data.message ? data.message : res.statusText;
-          });
-        }
-      })
-      .catch(error => {
-        if (error.message === "Failed to fetch") { rateLimit(); return; }
-        errorContainer.style.display = "flex";
-        if (error.message) errorMessage.innerText = error.message;
-        localStorage.setItem("loops-form-timestamp", '');
-      })
-      .finally(() => {
-        formInput.style.display = "none";
-        loadingButton.style.display = "none";
-        backButton.style.display = "block";
+  /* --- Copy buttons on install commands --- */
+  document.querySelectorAll('.cmd__copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.previousElementSibling.textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
       });
-  }
+    });
+  });
 
-  function resetFormHandler(event) {
-    var container = event.target.parentNode;
-    var formInput = container.querySelector(".newsletter-form-input");
-    var success = container.querySelector(".newsletter-success");
-    var errorContainer = container.querySelector(".newsletter-error");
-    var errorMessage = container.querySelector(".newsletter-error-message");
-    var backButton = container.querySelector(".newsletter-back-button");
-    var submitButton = container.querySelector(".newsletter-form-button");
-    success.style.display = "none";
-    errorContainer.style.display = "none";
-    errorMessage.innerText = "Oops! Something went wrong, please try again";
-    backButton.style.display = "none";
-    formInput.style.display = "";
-    submitButton.style.display = "";
-  }
-
-  var formContainers = document.getElementsByClassName("newsletter-form-container");
-  for (var i = 0; i < formContainers.length; i++) {
-    var formContainer = formContainers[i];
-    if (formContainer.classList.contains('newsletter-handlers-added')) continue;
-    formContainer.querySelector(".newsletter-form").addEventListener("submit", submitHandler);
-    formContainer.querySelector(".newsletter-back-button").addEventListener("click", resetFormHandler);
-    formContainer.classList.add("newsletter-handlers-added");
-  }
-
-  /* --- Sticky mobile CTA bar: show after hero, hide near #early-access --- */
+  /* --- Sticky mobile CTA bar: show after hero, hide near #get-started --- */
   const mobileCta = document.getElementById('mobile-cta');
   const heroSection = document.getElementById('hero');
-  const earlyAccessSection = document.getElementById('early-access');
+  const getStartedSection = document.getElementById('get-started');
 
-  if (mobileCta && heroSection && earlyAccessSection) {
+  if (mobileCta && heroSection && getStartedSection) {
     const ctaObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.target === heroSection) {
           mobileCta.classList.toggle('mobile-cta--visible', !entry.isIntersecting);
         }
-        if (entry.target === earlyAccessSection) {
+        if (entry.target === getStartedSection) {
           if (entry.isIntersecting) mobileCta.classList.remove('mobile-cta--visible');
         }
       });
     }, { threshold: 0.1 });
 
     ctaObserver.observe(heroSection);
-    ctaObserver.observe(earlyAccessSection);
+    ctaObserver.observe(getStartedSection);
   }
 }());

@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":false},{"code":"[45]..","swap":false,"error":true},{"code":"...","swap":false}]}'>
-<title>Check-in · Arjun · munshiji</title>
+<title>Snapshot · Arjun · munshiji</title>
 <link rel="icon" type="image/png" href="/demo/static/img/favicon.png">
 <link rel="apple-touch-icon" href="/demo/static/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/demo/static/css/app.css">
+<script src="/demo/static/js/shell.js"></script>
 <script src="/demo/static/vendor/htmx.min.js" defer></script>
-<script src="/demo/static/vendor/echarts.min.js" defer></script>
 <script src="/demo/static/js/datepick.js" defer></script>
 <link rel="stylesheet" href="/demo/demo.css">
 <script src="/demo/demo.js" defer></script>
 </head>
 <body>
+
 
 <div class="app">
   <aside class="side">
@@ -26,39 +27,43 @@
   <div><div class="name">Munshiji</div><div class="muted">Household ledger</div></div>
 </div>
     <nav class="nav">
-      <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg>Dashboard</a>
-      <a href="/demo/checkins/" class="on" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-clipboard-check"/></svg>Check-ins</a>
-      <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Accounts</a>
-      <a href="/demo/transactions/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-left-right"/></svg>Transactions</a>
-      <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a>
-      <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg>Goals</a>
-      <a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Monthly commitments</a>
-      <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg>Reports</a>
-      <hr><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+      <a href="/demo/" title="Dashboard"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span class="lbl">Dashboard</span></a>
+      <a href="/demo/accounts/" title="Snapshot"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span class="lbl">Snapshot</span></a>
+      <a href="/demo/loans/" title="Loans"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg><span class="lbl">Loans</span></a>
+      <a href="/demo/goals/" title="Goals"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span class="lbl">Goals</span></a>
+      <a href="/demo/commitments/" title="Commitments"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg><span class="lbl">Commitments</span></a>
+      <a href="/demo/reports/" title="Reports"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span class="lbl">Reports</span></a>
+      <a href="/demo/insights/" title="Insights"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg><span class="lbl">Insights</span></a>
+      <hr><a href="/demo/settings/" title="Settings"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg><span class="lbl">Settings</span></a>
       
     </nav>
-    <div class="foot"><span data-testid="backup">Last backup: today 13:48</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">779d8b0-dirty · 779d8b0</span></div>
+    <div class="foot"><span data-testid="backup">Last backup: today 15:27</span><br><span data-testid="version" title="app version from the git tag, short commit (C-10)">e1b7f58 · e1b7f58</span></div>
   </aside>
   <div class="main">
     <header class="top">
+      <a class="toplogo" href="/demo/" aria-label="Dashboard"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#4f46e5"/><text x="16" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">मु</text></svg></a>
+      <button type="button" class="burger secondary" data-testid="nav-toggle" aria-label="Toggle menu" aria-expanded="true"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-menu"/></svg></button>
       <details class="dd">
         <summary class="select" data-testid="scope-current"><span class="dot"></span>Household ▾</summary>
         <div class="menu" data-testid="scope-menu">
-          <a href="/demo/scope?to=household&next=%2fcheckins%2fck-a-4">Household</a><a href="/demo/scope?to=p-1-meera&next=%2fcheckins%2fck-a-4">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2fcheckins%2fck-a-4">Arjun</a>
+          <a href="/demo/scope?to=household&next=%2fcheckins%2fck-a-4" class="on" aria-current="true">Household<span class="tick">✓</span></a><a href="/demo/scope?to=p-1-meera&next=%2fcheckins%2fck-a-4">Meera</a><a href="/demo/scope?to=p-2-arjun&next=%2fcheckins%2fck-a-4">Arjun</a>
         </div>
       </details>
       <span class="spacer"></span>
-      <a class="btn" data-testid="checkin-btn" href="/demo/checkins/new/">+ Check-in</a>
+      
+      
       <details class="dd right">
         <summary class="avatar" data-testid="avatar">DE</summary>
         <div class="menu"><form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form></div>
       </details>
     </header>
     <main class="content">
-      <div class="phead"><div><h1>Check-in · Arjun</h1></div></div>
+      <div class="phead"><div><h1>Snapshot · Arjun</h1></div></div>
+      
       
 <div class="cipage">
 <div class="cicol">
+<a class="setback" href="/demo/accounts/">‹ Cancel</a>
 <form id="checkin" method="post" action="/demo/checkins">
   <input type="hidden" name="profile" value="p-2-arjun">
   <input type="hidden" name="edit" value="ck-a-4">
@@ -72,46 +77,143 @@
   </div>
 
   <section class="card sec" id="s1">
-    <header><span class="n">1</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-wallet"/></svg>Assets</h2><button type="button" class="info" aria-label="About Assets" aria-expanded="false" aria-describedby="tip-assets"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-assets" class="tip">What each account holds today (bank balance, FD value, current fund value), not what you put in this month.</span><span class="sum" id="sumA">₹2,00,000</span><span class="chev">▾</span></header>
+    <header><span class="n">1</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-wallet"/></svg>Assets</h2><button type="button" class="info" aria-label="About Assets" aria-expanded="false" aria-describedby="tip-assets"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-assets" class="tip">What each account holds today (bank balance, FD value, current fund value), not what you put in this month.</span><span class="sum" id="sumA">₹9,70,000</span><span class="chev">▾</span></header>
     <div class="body">
       <div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Cash &amp; bank</b></div>
-      <div class="row hasinv">
-  <div class="name"><b>Everyday account</b><span class="tag cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><small>balance</small></div>
-  <div class="prev">₹1,52,000<small>last</small></div>
-  <input class="amt" name="acc.a-a-sav" value="1,85,000" aria-label="Everyday account" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <input class="amt" name="inv.a-a-sav" value="" aria-label="Invested in Everyday account" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+      <div class="row">
+  <div class="name"><b>Axis Bank Everyday</b><span class="tag cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><small>balance</small></div>
+  <div class="prev">₹1,02,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-sav" value="1,10,000" aria-label="Axis Bank Everyday" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row">
+  <div class="name"><b>IDFC FIRST Rainy Day</b><span class="tag cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><small>balance</small></div>
+  <div class="prev">₹60,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-sav3" value="65,000" aria-label="IDFC FIRST Rainy Day" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row">
+  <div class="name"><b>Kotak Salary</b><span class="tag cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg>Savings account</span><small>balance</small></div>
+  <div class="prev">₹72,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-sav2" value="78,000" aria-label="Kotak Salary" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-sprout"/></svg>Investments</b> <span>(cash = unused funds; holdings sit underneath)</span></div>
+      <div class="row">
+  <div class="name"><b>Groww</b><span class="tag cash"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-line"/></svg>Brokerage account</span><small>unused funds</small></div>
+  <div class="prev">₹3,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-brk" value="3,000" aria-label="Groww" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Asian Paints</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><small>balance</small></div>
+  <div class="prev">₹25,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-asian" value="25,000" aria-label="Invested in Asian Paints" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-asian" value="26,000" aria-label="Asian Paints" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Axis Nasdaq 100 FoF</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹88,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-idx" value="85,000" aria-label="Invested in Axis Nasdaq 100 FoF" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-idx" value="92,000" aria-label="Axis Nasdaq 100 FoF" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Franklin US Opportunities FoF</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹41,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-us" value="40,000" aria-label="Invested in Franklin US Opportunities FoF" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-us" value="44,000" aria-label="Franklin US Opportunities FoF" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>HDFC Balanced Advantage</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹1,18,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-hyb" value="1,12,000" aria-label="Invested in HDFC Balanced Advantage" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-hyb" value="1,22,000" aria-label="HDFC Balanced Advantage" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>HDFC Short Term</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹88,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-debt" value="86,000" aria-label="Invested in HDFC Short Term" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-debt" value="91,000" aria-label="HDFC Short Term" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Kotak Arbitrage</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹51,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-arb" value="50,000" aria-label="Invested in Kotak Arbitrage" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-arb" value="51,000" aria-label="Kotak Arbitrage" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Larsen &amp; Toubro</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><small>balance</small></div>
+  <div class="prev">₹48,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-lt" value="42,000" aria-label="Invested in Larsen &amp; Toubro" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-lt" value="47,000" aria-label="Larsen &amp; Toubro" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Nippon India Small Cap</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-pie"/></svg>Mutual fund</span><small>balance</small></div>
+  <div class="prev">₹59,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-small" value="54,000" aria-label="Invested in Nippon India Small Cap" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-small" value="60,000" aria-label="Nippon India Small Cap" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Reliance Industries</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><small>balance</small></div>
+  <div class="prev">₹54,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-rel" value="50,000" aria-label="Invested in Reliance Industries" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-rel" value="57,000" aria-label="Reliance Industries" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>State Bank of India</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><small>balance</small></div>
+  <div class="prev">₹30,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-sbin" value="28,000" aria-label="Invested in State Bank of India" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-sbin" value="32,000" aria-label="State Bank of India" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row child hasinv">
+  <div class="name"><b>Tata Steel</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-candlestick"/></svg>Stock</span><small>balance</small></div>
+  <div class="prev">₹33,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-tata" value="30,000" aria-label="Invested in Tata Steel" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-tata" value="31,000" aria-label="Tata Steel" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row hasinv">
+  <div class="name"><b>Digital gold</b><span class="tag inv"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-coins"/></svg>Digital gold</span><small>balance</small></div>
+  <div class="prev">₹45,000<small>last</small></div>
+  <input class="amt" name="inv.a-a-dgold" value="40,000" aria-label="Invested in Digital gold" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
+  <input class="amt" name="acc.a-a-dgold" value="46,000" aria-label="Digital gold" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
 </div><div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-hand-coins"/></svg>Money lent</b></div>
-      <div class="row hasinv">
+      <div class="row">
   <div class="name"><b>Loan to Kabir</b><span class="tag lent"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-hand-coins"/></svg>Money lent</span><small>still owed to you</small></div>
   <div class="prev">₹20,000<small>last</small></div>
+  
   <input class="amt" name="acc.a-a-lent" value="15,000" aria-label="Loan to Kabir" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <input class="amt" name="inv.a-a-lent" value="" aria-label="Invested in Loan to Kabir" placeholder="invested" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Optional: what you put in (cost), for the gain on Accounts">
 </div>
-      <div class="hint">Missing an account? <a href="/demo/accounts/">Add it in Accounts</a>.</div>
+      <div class="hint">Missing an account? <a href="/demo/accounts/">Add it in Snapshot</a>.</div>
     </div>
   </section>
 
   <section class="card sec" id="s2">
-    <header><span class="n">2</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-down"/></svg>Liabilities</h2><button type="button" class="info" aria-label="About Liabilities" aria-expanded="false" aria-describedby="tip-liabilities"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-liabilities" class="tip">What you still owe today on each loan or card, as a positive number.</span><span class="sum" id="sumL">₹7,80,700</span><span class="chev">▾</span></header>
+    <header><span class="n">2</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-down"/></svg>Liabilities</h2><button type="button" class="info" aria-label="About Liabilities" aria-expanded="false" aria-describedby="tip-liabilities"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-liabilities" class="tip">What you still owe today on each loan or card, as a positive number.</span><span class="sum" id="sumL">₹11,55,000</span><span class="chev">▾</span></header>
     <div class="body">
-      <div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</b></div>
+      <div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit cards</b></div>
       <div class="row">
-  <div class="name"><b>Home loan</b><span class="tag loan"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-house"/></svg>Home loan</span><small>outstanding · EMI ₹12,000</small></div>
-  <div class="prev">₹7,87,200<small>last</small></div>
-  <input class="amt" name="acc.a-a-loan" value="7,80,700" aria-label="Home loan" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <div class="name"><b>Amazon Pay ICICI</b><span class="tag card"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><small>outstanding</small></div>
+  <div class="prev">₹7,000<small>last</small></div>
   
+  <input class="amt" name="acc.a-a-card2" value="11,000" aria-label="Amazon Pay ICICI" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row">
+  <div class="name"><b>IDFC FIRST Millennia</b><span class="tag card"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><small>outstanding</small></div>
+  <div class="prev">₹0<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-card3" value="2,000" aria-label="IDFC FIRST Millennia" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row">
+  <div class="name"><b>IndianOil HDFC</b><span class="tag card"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-credit-card"/></svg>Credit card</span><small>outstanding</small></div>
+  <div class="prev">₹5,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-card" value="4,000" aria-label="IndianOil HDFC" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="group"><b><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</b></div>
+      <div class="row">
+  <div class="name"><b>Car loan</b><span class="tag loan"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-car"/></svg>Car loan</span><small>outstanding · EMI ₹11,000</small></div>
+  <div class="prev">₹3,65,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-car" value="3,57,000" aria-label="Car loan" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+</div><div class="row">
+  <div class="name"><b>Home loan</b><span class="tag loan"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-house"/></svg>Home loan</span><small>outstanding · EMI ₹12,000</small></div>
+  <div class="prev">₹7,87,000<small>last</small></div>
+  
+  <input class="amt" name="acc.a-a-loan" value="7,81,000" aria-label="Home loan" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
 </div>
-      <div class="hint">Enter what you owe as a positive number. Missing one? <a href="/demo/accounts/">Add it in Accounts</a>.</div>
+      <div class="hint">Enter what you owe as a positive number. Missing one? <a href="/demo/accounts/">Add it in Snapshot</a>.</div>
     </div>
   </section>
 
   <section class="card sec" id="s3">
-    <header><span class="n">3</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-down-to-line"/></svg>Income</h2><button type="button" class="info" aria-label="About Income" aria-expanded="false" aria-describedby="tip-income"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-income" class="tip">Money that came in this month (salary, interest paid out, other income).</span><span class="sum" id="sumI">₹70,000</span><span class="chev">▾</span></header>
+    <header><span class="n">3</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-arrow-down-to-line"/></svg>Income</h2><button type="button" class="info" aria-label="About Income" aria-expanded="false" aria-describedby="tip-income"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-income" class="tip">Money that came in this month (salary, interest paid out, other income).</span><span class="sum" id="sumI">₹1,20,000</span><span class="chev">▾</span></header>
     <div class="body">
       <div id="inc-rows"><div class="row rm">
   <div class="name"><b>Salary</b><input type="hidden" name="inc.0.name" value="Salary"></div>
-  <div class="prev">₹70,000<small>last</small></div>
-  <input class="amt" name="inc.0.val" value="70,000" aria-label="Income Salary" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <div class="prev">₹1,20,000<small>last</small></div>
+  <input class="amt" name="inc.0.val" value="1,20,000" aria-label="Income Salary" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
   <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
   hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"inc.0"}'>×</button>
 </div></div>
@@ -120,77 +222,199 @@
   </section>
 
   <section class="card sec closed" id="s4">
-    <header><span class="n">4</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-piggy-bank"/></svg>Contributions</h2><button type="button" class="info" aria-label="About Contributions" aria-expanded="false" aria-describedby="tip-contributions"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-contributions" class="tip">Money you moved in this month (SIPs, deposits, EMIs). It is a flow, not a balance: Assets and Liabilities say what accounts are worth; Contributions say what you added to them. Example: an FD worth ₹50,000 with ₹8,000 added this month → Assets ₹50,000, Contributions ₹8,000.</span><span class="sum" id="sumC">₹12,000</span><span class="chev">▾</span></header>
+    <header><span class="n">4</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-piggy-bank"/></svg>Contributions</h2><button type="button" class="info" aria-label="About Contributions" aria-expanded="false" aria-describedby="tip-contributions"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-contributions" class="tip">Money you moved in this month (SIPs, deposits, EMIs). It is a flow, not a balance: Assets and Liabilities say what accounts are worth; Contributions say what you added to them. Example: an FD worth ₹50,000 with ₹8,000 added this month → Assets ₹50,000, Contributions ₹8,000.</span><span class="sum" id="sumC">₹37,000</span><span class="chev">▾</span></header>
     <div class="body">
-      <div class="row con" data-testid="con-a-a-loan">
+      <div class="row con" data-testid="con-a-a-asian">
+  <div class="name"><b>Asian Paints</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-asian"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-asian.0.on" value="2026-09-30" aria-label="Date, Asian Paints" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-asian.0.val" value="" aria-label="Amount, Asian Paints" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-asian.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-asian&name=Asian+Paints" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-asian" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-idx">
+  <div class="name"><b>Axis Nasdaq 100 FoF</b></div>
+  <div class="prev">₹5,000<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-idx"><div class="conentry">
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-idx.0.on" value="2026-09-05" aria-label="Date, Axis Nasdaq 100 FoF" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-idx.0.val" value="5,000" aria-label="Amount, Axis Nasdaq 100 FoF" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-idx.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-idx&name=Axis+Nasdaq+100+FoF" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-idx" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹5,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-car">
+  <div class="name"><b>EMI · Car loan</b></div>
+  <div class="prev">₹11,000<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-car"><div class="conentry">
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-car.0.on" value="2026-09-05" aria-label="Date, EMI · Car loan" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-car.0.val" value="11,000" aria-label="Amount, EMI · Car loan" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-car.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-car&name=EMI+%C2%B7+Car+loan" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-car" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹11,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-dgold">
+  <div class="name"><b>Digital gold</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-dgold"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-dgold.0.on" value="2026-09-30" aria-label="Date, Digital gold" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-dgold.0.val" value="" aria-label="Amount, Digital gold" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-dgold.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-dgold&name=Digital+gold" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-dgold" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-us">
+  <div class="name"><b>Franklin US Opportunities FoF</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-us"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-us.0.on" value="2026-09-30" aria-label="Date, Franklin US Opportunities FoF" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-us.0.val" value="" aria-label="Amount, Franklin US Opportunities FoF" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-us.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-us&name=Franklin+US+Opportunities+FoF" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-us" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-hyb">
+  <div class="name"><b>HDFC Balanced Advantage</b></div>
+  <div class="prev">₹4,000<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-hyb"><div class="conentry">
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-hyb.0.on" value="2026-09-05" aria-label="Date, HDFC Balanced Advantage" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-hyb.0.val" value="4,000" aria-label="Amount, HDFC Balanced Advantage" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-hyb.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-hyb&name=HDFC+Balanced+Advantage" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-hyb" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹4,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-debt">
+  <div class="name"><b>HDFC Short Term</b></div>
+  <div class="prev">₹2,000<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-debt"><div class="conentry">
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-debt.0.on" value="2026-09-05" aria-label="Date, HDFC Short Term" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-debt.0.val" value="2,000" aria-label="Amount, HDFC Short Term" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-debt.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-debt&name=HDFC+Short+Term" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-debt" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹2,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-loan">
   <div class="name"><b>EMI · Home loan</b></div>
   <div class="prev">₹12,000<small>last</small></div>
   <div class="entries">
     <div id="con-a-a-loan"><div class="conentry">
   <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-loan.0.on" value="2026-09-05" aria-label="Date, EMI · Home loan" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
   <input class="amt" name="con.a-a-loan.0.val" value="12,000" aria-label="Amount, EMI · Home loan" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-loan.0"}'>×</button>
 </div></div>
     <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-loan&name=EMI+%C2%B7+Home+loan" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-loan" hx-swap="beforeend">+ add entry</button>
       <span>Subtotal <b data-sub>₹12,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-arb">
+  <div class="name"><b>Kotak Arbitrage</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-arb"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-arb.0.on" value="2026-09-30" aria-label="Date, Kotak Arbitrage" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-arb.0.val" value="" aria-label="Amount, Kotak Arbitrage" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-arb.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-arb&name=Kotak+Arbitrage" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-arb" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-lt">
+  <div class="name"><b>Larsen &amp; Toubro</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-lt"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-lt.0.on" value="2026-09-30" aria-label="Date, Larsen &amp; Toubro" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-lt.0.val" value="" aria-label="Amount, Larsen &amp; Toubro" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-lt.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-lt&name=Larsen+%26+Toubro" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-lt" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-small">
+  <div class="name"><b>Nippon India Small Cap</b></div>
+  <div class="prev">₹3,000<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-small"><div class="conentry">
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-small.0.on" value="2026-09-05" aria-label="Date, Nippon India Small Cap" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-small.0.val" value="3,000" aria-label="Amount, Nippon India Small Cap" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-small.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-small&name=Nippon+India+Small+Cap" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-small" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹3,000</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-rel">
+  <div class="name"><b>Reliance Industries</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-rel"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-rel.0.on" value="2026-09-30" aria-label="Date, Reliance Industries" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-rel.0.val" value="" aria-label="Amount, Reliance Industries" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-rel.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-rel&name=Reliance+Industries" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-rel" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-sbin">
+  <div class="name"><b>State Bank of India</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-sbin"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-sbin.0.on" value="2026-09-30" aria-label="Date, State Bank of India" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-sbin.0.val" value="" aria-label="Amount, State Bank of India" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-sbin.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-sbin&name=State+Bank+of+India" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-sbin" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
+  </div>
+</div><div class="row con" data-testid="con-a-a-tata">
+  <div class="name"><b>Tata Steel</b></div>
+  <div class="prev">₹0<small>last</small></div>
+  <div class="entries">
+    <div id="con-a-a-tata"><div class="conentry" data-lone>
+  <input type="text" data-pick="date" pattern="\d{4}-\d{2}-\d{2}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off" name="con.a-a-tata.0.on" value="2026-09-30" aria-label="Date, Tata Steel" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <input class="amt" name="con.a-a-tata.0.val" value="" aria-label="Amount, Tata Steel" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
+  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
+  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"con.a-a-tata.0"}'>×</button>
+</div></div>
+    <div class="confoot"><button type="button" class="link" hx-get="/demo/checkins/rows/contribution?acc=a-a-tata&name=Tata+Steel" hx-include="[name=profile],[name=date]" data-newrow hx-target="#con-a-a-tata" hx-swap="beforeend">+ add entry</button>
+      <span>Subtotal <b data-sub>₹0</b></span></div>
   </div>
 </div>
     </div>
   </section>
 
-  <section class="card sec" id="s5">
-    <header><span class="n">5</span><h2><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-receipt"/></svg>Expenses</h2><button type="button" class="info" aria-label="About Expenses" aria-expanded="false" aria-describedby="tip-expenses"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-expenses" class="tip">Optional detail; anything not listed counts as untracked. Withdrawals are money taken out of investments or loans into your cash.</span><span class="sum" id="sumX">₹26,000</span><span class="chev">▾</span></header>
-    <div class="body">
-      <div class="subtabs"><button type="button" class="on" data-tab="exp">Expenses</button><button type="button" data-tab="wd" title="Investment or loan to your own cash account (FD maturity, MF redemption)">Withdrawals (0)</button></div>
-      <input type="hidden" name="tx_shown" value="t-a-4-3,t-a-4-11,t-a-4-15,t-a-4-20">
-      <div id="tab-exp">
-        <div class="xrow h"><span>Paid from</span><span>Category</span><span>Note</span><span class="r">Amount</span><span></span></div>
-        <div id="exp-rows"><div class="xrow">
-  <input type="hidden" name="exp.0.id" value="t-a-4-3"><input type="hidden" name="exp.0.on" value="2026-09-03">
-  <select name="exp.0.acc" aria-label="Paid from" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option value="a-a-sav" selected>Everyday account</option></select>
-  <select name="exp.0.cat" aria-label="Category" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option>Dining out</option><option>Education</option><option>Entertainment</option><option>Family transfer</option><option selected>Groceries</option><option>Health</option><option>Insurance</option><option>Other</option><option>Rent</option><option>Shopping</option><option>Transport</option><option>Travel</option><option>Utilities</option></select>
-  <input type="text" name="exp.0.note" value="Monthly groceries" placeholder="note (optional)" aria-label="Note">
-  <input class="amt" name="exp.0.val" value="9,000" aria-label="Expense amount" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
-  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"exp.0"}'>×</button>
-</div><div class="xrow">
-  <input type="hidden" name="exp.1.id" value="t-a-4-11"><input type="hidden" name="exp.1.on" value="2026-09-11">
-  <select name="exp.1.acc" aria-label="Paid from" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option value="a-a-sav" selected>Everyday account</option></select>
-  <select name="exp.1.cat" aria-label="Category" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option>Dining out</option><option>Education</option><option>Entertainment</option><option>Family transfer</option><option>Groceries</option><option>Health</option><option>Insurance</option><option>Other</option><option>Rent</option><option>Shopping</option><option>Transport</option><option>Travel</option><option selected>Utilities</option></select>
-  <input type="text" name="exp.1.note" value="Electricity and gas" placeholder="note (optional)" aria-label="Note">
-  <input class="amt" name="exp.1.val" value="4,000" aria-label="Expense amount" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
-  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"exp.1"}'>×</button>
-</div><div class="xrow">
-  <input type="hidden" name="exp.2.id" value="t-a-4-15"><input type="hidden" name="exp.2.on" value="2026-09-15">
-  <select name="exp.2.acc" aria-label="Paid from" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option value="a-a-sav" selected>Everyday account</option></select>
-  <select name="exp.2.cat" aria-label="Category" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option>Dining out</option><option>Education</option><option>Entertainment</option><option>Family transfer</option><option>Groceries</option><option>Health</option><option>Insurance</option><option>Other</option><option>Rent</option><option>Shopping</option><option selected>Transport</option><option>Travel</option><option>Utilities</option></select>
-  <input type="text" name="exp.2.note" value="Fuel" placeholder="note (optional)" aria-label="Note">
-  <input class="amt" name="exp.2.val" value="3,000" aria-label="Expense amount" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
-  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"exp.2"}'>×</button>
-</div><div class="xrow">
-  <input type="hidden" name="exp.3.id" value="t-a-4-20"><input type="hidden" name="exp.3.on" value="2026-09-20">
-  <select name="exp.3.acc" aria-label="Paid from" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option value="a-a-sav" selected>Everyday account</option></select>
-  <select name="exp.3.cat" aria-label="Category" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin"><option>Dining out</option><option>Education</option><option>Entertainment</option><option selected>Family transfer</option><option>Groceries</option><option>Health</option><option>Insurance</option><option>Other</option><option>Rent</option><option>Shopping</option><option>Transport</option><option>Travel</option><option>Utilities</option></select>
-  <input type="text" name="exp.3.note" value="Sent to parents" placeholder="note (optional)" aria-label="Note">
-  <input class="amt" name="exp.3.val" value="10,000" aria-label="Expense amount" inputmode="decimal" pattern="[0-9][0-9, ]*(\.[0-9]{1,2})?" title="Digits only, for example 1,84,200" hx-post="/demo/checkins/preview" hx-trigger="input changed delay:300ms" hx-target="#live" hx-include="#checkin">
-  <button type="button" class="del" data-testid="remove-row" data-remove title="remove" aria-label="Remove row"
-  hx-post="/demo/checkins/preview" hx-include="#checkin" hx-target="#live" hx-vals='{"remove":"exp.3"}'>×</button>
-</div></div>
-        <button type="button" class="link" id="addx" hx-get="/demo/checkins/rows/expense?profile=p-2-arjun" data-newrow hx-target="#exp-rows" hx-swap="beforeend">+ add expense</button>
-        <div class="hint">Optional detail. Whatever isn't listed here shows as <b>untracked</b>. Card bills and transfers between your own accounts need no entry: the balances already show them.</div>
-      </div>
-      <div id="tab-wd" hidden>
-        <div class="xrow h"><span>From</span><span>To</span><span>Note</span><span class="r">Amount</span><span></span></div>
-        <div id="wd-rows"></div>
-        <button type="button" class="link" id="addw" hx-get="/demo/checkins/rows/withdrawal?profile=p-2-arjun" data-newrow hx-target="#wd-rows" hx-swap="beforeend">+ add withdrawal</button>
-      </div>
-    </div>
-  </section>
+  
 
   
 
-  <div class="actions"><a class="btn btn-secondary" href="/demo/checkins/">Cancel</a><button type="submit">Save check-in</button></div>
+  <div class="actions"><a class="btn btn-secondary" href="/demo/accounts/">Cancel</a><button type="submit">Save snapshot</button></div>
 </form>
 
 <details class="delete"><summary>Delete this check-in</summary>
@@ -200,28 +424,24 @@
 
 </div>
 <aside class="card live" id="live">
+<div class="livebar"><div><span>Net worth</span> <b data-testid="bar-networth">−₹1,85,000</b></div><small data-testid="bar-nwchange" class="good">▲ ₹42,000 since 31 Aug</small></div>
 <h3><span>Live</span><span class="muted">updates as you type</span></h3>
 
-<div class="kv"><span class="k">Total assets</span><span data-testid="live-assets">₹2,00,000</span></div>
-<div class="kv"><span class="k">Total liabilities</span><span data-testid="live-liabilities">₹7,80,700</span></div>
-<div class="kv big"><span>Net worth</span><span data-testid="live-networth">−₹5,80,700</span></div>
-<div class="kv"><span class="k">since 31 Aug</span><span data-testid="live-nwchange" class="good">▲ ₹34,500</span></div>
+<div class="kv"><span class="k">Total assets</span><span data-testid="live-assets">₹9,70,000</span></div>
+<div class="kv"><span class="k">Total liabilities</span><span data-testid="live-liabilities">₹11,55,000</span></div>
+<div class="kv big"><span>Net worth</span><span data-testid="live-networth">−₹1,85,000</span></div>
+<div class="kv"><span class="k">since 31 Aug</span><span data-testid="live-nwchange" class="good">▲ ₹42,000</span></div>
 <div class="sep"></div>
-<div class="kv"><span class="k"><i class="sq" style="background:var(--income)"></i>Income</span><span data-testid="live-income">₹70,000</span></div>
-<div class="kv"><span class="k"><i class="sq" style="background:var(--invested)"></i>Invested</span><span data-testid="live-invested">₹0 · 0%</span></div>
-<div class="kv"><span class="k"><i class="sq" style="background:var(--loans)"></i>Loan principal repaid</span><span data-testid="live-principal">₹6,500 · 9%</span></div>
-<div class="kv"><span class="k"><i class="sq" style="background:var(--cash)"></i>Added to cash</span><span data-testid="live-tocash">₹28,000 · 40%</span></div>
-<div class="sep"></div>
-<div class="kv big"><span><i class="sq" style="background:var(--spending)"></i>Spent<button type="button" class="info" aria-label="About Spent" aria-expanded="false" aria-describedby="tip-spent"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-spent" class="tip">untracked = spent − loan interest − expenses
-spent = income &#43; (cash&#43;receivable)(open) − (cash&#43;receivable)(close) − contributions &#43; loan interest &#43; withdrawals
-loan interest = EMI paid − drop in outstanding
-principal repaid = EMI paid − loan interest
-cards count as cash (negative); money lent counts with cash</span></span><span data-testid="live-spent">₹35,500</span></div>
-<div class="kv in"><span class="k">tracked</span><span data-testid="live-tracked">₹26,000</span></div>
-<div class="kv in"><span class="k">loan interest</span><span data-testid="live-interest">₹5,500</span></div>
-<div class="kv in"><span class="k">untracked</span><span data-testid="live-untracked">₹4,000 · 13%</span></div>
-<p class="identity" data-testid="live-identity">income + withdrawals = spent + invested + principal repaid + added to cash<br>
-  <span class="good">₹70,000 = ₹35,500 + ₹0 + ₹6,500 + ₹28,000 ✓</span></p>
+<div class="kv"><span class="k"><i class="sq" style="background:var(--income)"></i>Money in<button type="button" class="info" aria-label="About Money in" aria-expanded="false" aria-describedby="tip-moneyin"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-moneyin" class="tip">Money in = income &#43; withdrawals &#43; money lent repaid</span></span><span data-testid="live-moneyin">₹1,25,000</span></div>
+<div class="kv"><span class="k"><i class="sq" style="background:var(--spending)"></i>Money out<button type="button" class="info" aria-label="About Money out" aria-expanded="false" aria-describedby="tip-moneyout"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-moneyout" class="tip">Money out = money in − invested − cash left
+loan EMIs are part of it; a card spend counts when the bill is paid</span></span><span data-testid="live-moneyout">₹92,000 · 74%</span></div>
+<div class="kv in"><span class="k">EMI</span><span data-testid="live-emi">₹23,000</span></div>
+<div class="kv"><span class="k"><i class="sq" style="background:var(--invested)"></i>Invested</span><span data-testid="live-invested">₹14,000 · 11%</span></div>
+<div class="kv"><span class="k"><i class="sq" style="background:var(--cash)"></i>Cash left<button type="button" class="info" aria-label="About Cash left" aria-expanded="false" aria-describedby="tip-cashleft"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-info"/></svg></button><span role="tooltip" id="tip-cashleft" class="tip">Cash left = cash now − cash at the last check-in
+cash = bank &#43; cash in hand &#43; wallets; credit cards and money lent are not cash</span></span><span data-testid="live-cashleft">₹19,000 · 15%</span></div>
+<div class="kv in"><span class="k">owed on card</span><span data-testid="live-cardowed">₹17,000</span></div>
+<p class="identity" data-testid="live-identity">Money in = Money out + Invested + Cash left<br>
+  <span class="good">₹1,25,000 = ₹92,000 + ₹14,000 + ₹19,000 ✓</span></p>
 <div class="warn ok" data-testid="live-warning">✓ Numbers add up. No warnings.</div>
 </aside>
 </div>
@@ -229,7 +449,24 @@ cards count as cash (negative); money lent counts with cash</span></span><span d
 
     </main>
   </div>
+  <div class="tabbar" role="navigation" aria-label="Main">
+    <a href="/demo/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-layout-dashboard"/></svg><span>Dashboard</span></a>
+    <a href="/demo/accounts/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-landmark"/></svg><span>Snapshot</span></a>
+    <a href="/demo/reports/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-chart-column"/></svg><span>Reports</span></a>
+    <a href="/demo/goals/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-target"/></svg><span>Goals</span></a>
+    <details class="more">
+      <summary><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-ellipsis"/></svg><span>More</span></summary>
+      <div class="menu">
+        <a href="/demo/loans/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-badge-indian-rupee"/></svg>Loans</a><a href="/demo/commitments/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-repeat"/></svg>Commitments</a><a href="/demo/insights/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-trending-up"/></svg>Insights</a><a href="/demo/settings/"><svg class="ic" aria-hidden="true"><use href="/demo/static/icons.svg#i-settings"/></svg>Settings</a>
+        <form method="post" action="/demo/logout"><button type="submit" class="link">Sign out</button></form>
+        <div class="mfoot"><span data-testid="more-backup">Last backup: today 15:27</span><br><span data-testid="more-version">e1b7f58 · e1b7f58</span></div>
+      </div>
+    </details>
+  </div>
 </div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Form"><div id="drawer-body"></div></aside>
+<script src="/demo/static/js/accounts.js" defer></script>
 
 </body>
 </html>

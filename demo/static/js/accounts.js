@@ -51,22 +51,12 @@
 
     const li = e.target.closest("#catres li[data-id]");
     if (li) {
-      document.getElementById("name").value = li.dataset.name;
       document.getElementById("catalogue_id").value = li.dataset.id;
       document.getElementById("q").value = li.dataset.name;
       document.getElementById("catres").innerHTML = "";
       const p = document.getElementById("picked");
       p.hidden = false;
-      p.textContent = "✓ Linked to the catalogue";
-    }
-    if (e.target.id === "typeit") {
-      document.getElementById("catalogue_id").value = "";
-      document.getElementById("catres").innerHTML = "";
-      document.getElementById("q").value = "";
-      const p = document.getElementById("picked");
-      p.hidden = false;
-      p.textContent = "Typed by hand: the account will show an “unlinked” badge.";
-      document.getElementById("name").focus();
+      p.textContent = "✓ " + li.dataset.name;
     }
   });
   // once the bank's EMI is typed, the formula stops overwriting it

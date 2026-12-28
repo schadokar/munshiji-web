@@ -1,19 +1,28 @@
 
 <header class="dhead"><h2>Edit account</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
-<form id="acctform" class="dbody" method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
+<form id="acctform" class="dbody" novalidate method="post" action="/demo/accounts" hx-post="/demo/accounts" hx-target="#drawer-body">
   <input type="hidden" name="edit" value="a-m-brk">
-  <label class="field"><span>Name</span><input id="name" name="name" value="Orbit Broking" placeholder="e.g. SBI Car Loan"></label>
+  
+  
 
   <label class="field"><span>Kind</span>
     <select name="kind" aria-label="Kind" disabled>
-      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option></optgroup><optgroup label="Brokerage"><option value="brokerage" selected>Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
+      <optgroup label="Cash &amp; bank"><option value="savings">Savings account</option><option value="current_account">Current account</option><option value="cash_in_hand">Cash in hand</option><option value="prepaid_wallet">Prepaid wallet</option></optgroup><optgroup label="Brokerage"><option value="brokerage" selected>Brokerage account</option></optgroup><optgroup label="Money lent"><option value="money_lent">Money lent</option></optgroup><optgroup label="Credit cards"><option value="credit_card">Credit card</option></optgroup><optgroup label="Investments"><option value="mutual_fund">Mutual fund</option><option value="stock">Stock</option><option value="fixed_deposit">Fixed deposit</option><option value="recurring_deposit">Recurring deposit</option><option value="ppf">PPF</option><option value="epf">EPF</option><option value="nps">NPS</option><option value="gold">Physical gold</option><option value="digital_gold">Digital gold</option></optgroup><optgroup label="Loans"><option value="home_loan">Home loan</option><option value="car_loan">Car loan</option><option value="personal_loan">Personal loan</option><option value="education_loan">Education loan</option></optgroup>
     </select></label>
   <input type="hidden" name="kind" value="brokerage">
   <p class="hint">Kind is fixed after saving.
-    <span data-testid="link-note">Not linked to the catalogue (typed by hand).</span></p>
+    <span data-testid="link-note">Linked to the catalogue.</span></p>
 
   
 
+  
+  <label class="field"><span>Brokerage firm</span>
+    <input name="q" id="q" value="Zerodha" autocomplete="off" placeholder="type to search" hx-get="/demo/catalogue/search/index~type=brokerage.html" hx-trigger="input changed delay:250ms" hx-target="#catres"></label>
+  
+  <ul class="res" id="catres"></ul>
+  <input type="hidden" name="catalogue_id" id="catalogue_id" value="in:brokerage:ZERODHA">
+  <div class="picked" id="picked">✓ Zerodha</div>
+  <input type="hidden" name="pick" value="1"><label class="field"><span>Nickname (optional)</span><input name="name" value="Zerodha Kite" placeholder="e.g. Salary account"></label>
   
 
   <div class="two">
@@ -29,7 +38,11 @@
   
 
   
+
   
+  
+  <label class="field"><span>Current</span><input name="current" value="5,000" inputmode="decimal" required></label>
+  <p class="hint">Saved into this month's snapshot.</p>
 
   <footer class="dfoot">
     
@@ -37,6 +50,7 @@
     <button type="button" class="secondary" data-close>Cancel</button><button type="submit">Save account</button>
   </footer>
 </form>
+
 
 <details class="archive"><summary>Archive this account</summary>
   
