@@ -22,8 +22,8 @@ jobs:
     env:
       HUGO_VERSION: 0.172.3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: docs-site/go.mod
           cache: false
@@ -39,7 +39,7 @@ jobs:
         run: hugo --minify --source docs-site --destination ../_site/docs
       - name: Demo
         run: if [ -d demo ]; then cp -R demo _site/demo; fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -51,4 +51,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
