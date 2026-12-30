@@ -34,7 +34,7 @@ jobs:
       - name: Landing page
         run: |
           mkdir -p _site
-          cp -R index.html style.css script.js public CNAME _site/
+          cp -R index.html style.css script.js public CNAME robots.txt sitemap.xml sitemap-home.xml _site/
       - name: Docs
         run: hugo --minify --source docs-site --destination ../_site/docs
       - name: Demo
