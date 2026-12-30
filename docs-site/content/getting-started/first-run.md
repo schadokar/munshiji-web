@@ -82,10 +82,9 @@ change what moved:
 
 - Update the balances.
 - Enter your income, what you put into investments, and the EMI you paid.
-- Optionally, list your expenses.
 
-From now on, the dashboard shows where the month's money went: spent, invested, loan principal
-repaid and added to cash. While you type, a panel on the right shows the numbers update.
+From now on, the dashboard shows where the month's money went: EMIs, other spending, invested
+and cash left. While you type, a panel on the right shows the numbers update.
 
 {{< clip "checkin-live" "Typing balances on a snapshot while the Live panel updates" >}}
 
@@ -102,4 +101,4 @@ You can edit or delete any past snapshot later. Snapshots are per profile and pe
 - [Monthly snapshot](../../guides/check-in/): the form, section by section.
 - [How the numbers work](../../reference/how-the-numbers-work/): how spending is worked out from
   your balances.
-- [Backup, restore and export](../../guides/backup/): set up automatic backups early.
+- [Backup and restore](../../guides/backup/): set up automatic backups early.

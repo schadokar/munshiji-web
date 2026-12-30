@@ -22,7 +22,7 @@ This repository holds the website: the landing page, the docs and the live demo.
 - **Goals:** set a target and fund it with a share of real accounts.
 - **Household:** a profile for each family member, plus one combined view.
 - **Reports and insights:** monthly money in and out, emergency cover, EMI to income, savings rate and debt to assets.
-- **Your data:** daily automatic backups, restore and export. Nothing is sent anywhere.
+- **Your data:** daily automatic backups and restore. Nothing is sent anywhere.
 
 ## Documentation
 

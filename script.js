@@ -45,10 +45,27 @@
     });
   }
 
+  /* --- GoatCounter click events (website only; the script may be blocked or still loading) --- */
+  function track(name) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: name, title: name, event: true });
+    }
+  }
+
+  document.querySelectorAll('a[href^="/demo/"]').forEach(function (a) {
+    a.addEventListener('click', function () { track('click-demo'); });
+  });
+  document.querySelectorAll('a[href^="https://github.com/schadokar/"]').forEach(function (a) {
+    a.addEventListener('click', function () { track('click-github'); });
+  });
+
   /* --- Copy buttons on install commands --- */
   document.querySelectorAll('.cmd__copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(btn.previousElementSibling.textContent).then(function () {
+      const cmd = btn.previousElementSibling.textContent;
+      if (cmd.includes('install.sh')) track('copy-install-unix');
+      if (cmd.includes('install.ps1')) track('copy-install-windows');
+      navigator.clipboard.writeText(cmd).then(function () {
         btn.textContent = 'Copied';
         setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
       });
