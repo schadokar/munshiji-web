@@ -58,6 +58,9 @@
   document.querySelectorAll('a[href^="https://github.com/schadokar/"]').forEach(function (a) {
     a.addEventListener('click', function () { track('click-github'); });
   });
+  document.querySelectorAll('a[href^="https://tally.so/"]').forEach(function (a) {
+    a.addEventListener('click', function () { track('click-feedback'); });
+  });
 
   /* --- Copy buttons on install commands --- */
   document.querySelectorAll('.cmd__copy').forEach(function (btn) {

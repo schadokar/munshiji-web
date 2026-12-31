@@ -97,5 +97,5 @@ You can edit any past snapshot, and the figures update.
 
 ### Something else
 
-Open an issue on [GitHub](https://github.com/schadokar/munshiji/issues). Leave your real balances out
-of it.
+Send it through the [feedback form](https://tally.so/r/laLgpv), no account needed, or open an issue on
+[GitHub](https://github.com/schadokar/munshiji/issues). Leave your real balances out of it.
