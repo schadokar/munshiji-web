@@ -26,12 +26,15 @@ menu:
     - name: Home
       url: https://getmunshiji.in/
       weight: 3
-    - name: Search
+    - name: Feedback
+      url: https://tally.so/r/laLgpv
       weight: 4
+    - name: Search
+      weight: 5
       params:
         type: search
     - name: GitHub
-      weight: 5
+      weight: 6
       url: https://github.com/schadokar/munshiji
       params:
         icon: github
